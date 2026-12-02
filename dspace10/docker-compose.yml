@@ -36,7 +36,7 @@ services:
     depends_on:
       db: {condition: service_healthy}
       solr: {condition: service_started}
-    environment:
+    environment: &dspace_env
       dspace__P__name: African Union Knowledge Sharing Platform
       dspace__P__server__P__url: http://localhost:8080/server
       dspace__P__server__P__ssr__P__url: http://dspace:8080/server
@@ -55,6 +55,7 @@ services:
       - ./structure:/structure
       - ../migration/saf:/saf
       - ./config/local.cfg:/dspace/config/local.cfg:ro
+      - ./config/item-submission.xml:/dspace/config/item-submission.xml:ro
       - ./config/submission-forms.xml:/dspace/config/submission-forms.xml:ro
       - ./config/discovery.xml:/dspace/config/spring/api/discovery.xml:ro
       - ./config/aksp-types.xml:/dspace/config/registries/aksp-types.xml:ro
@@ -65,6 +66,40 @@ services:
       - |
         /dspace/bin/dspace database migrate
         exec java $$JAVA_OPTS -jar /dspace/webapps/server-boot.jar
+  # Nightly work: full-text, thumbnails, sharing feed, clean-up
+  jobs:
+    image: dspace/dspace:dspace-10.1
+    restart: unless-stopped
+    depends_on: [dspace]
+    environment:
+      <<: *dspace_env
+      TZ: Africa/Addis_Ababa
+      JAVA_OPTS: -Xmx1g
+    volumes:
+      - assetstore:/dspace/assetstore
+      - ./config/local.cfg:/dspace/config/local.cfg:ro
+      - ./config/item-submission.xml:/dspace/config/item-submission.xml:ro
+      - ./config/submission-forms.xml:/dspace/config/submission-forms.xml:ro
+      - ./config/discovery.xml:/dspace/config/spring/api/discovery.xml:ro
+      - ./config/aksp-subjects.xml:/dspace/config/controlled-vocabularies/aksp-subjects.xml:ro
+      - ./jobs:/jobs:ro
+    entrypoint: ["/bin/bash", "/jobs/nightly.sh"]
+  # Nightly backup of the database and files, last 7 kept in D:/AKSP/nightly-backup
+  backup:
+    image: postgres:15
+    restart: unless-stopped
+    depends_on:
+      db: {condition: service_healthy}
+    environment:
+      TZ: Africa/Addis_Ababa
+      PGHOST: db
+      PGUSER: dspace
+      PGPASSWORD: ${DB_PASSWORD:?missing in .env}
+    volumes:
+      - assetstore:/assetstore:ro
+      - ../nightly-backup:/backup
+      - ./jobs:/jobs:ro
+    entrypoint: ["/bin/bash", "/jobs/backup.sh"]
   ui:
     image: dspace/dspace-angular:dspace-10.1-dist
     restart: unless-stopped
