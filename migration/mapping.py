@@ -113,3 +113,40 @@ def dtype(vals, num, title):
     return 'Other'
 
 
+# ---- country and region --------------------------------------------------------------------------
+ALT = {'DR Congo': r"(the )?democratic republic of (the )?congo|dr congo|\bdrc\b|republique democratique du congo|republica democratica do congo|zaire", 'Congo': r'republic of (the )?congo|congo',
+       'Central African Republic': r'central african republic|republique centrafricaine|republica centro-?africana|centrafrique', "Côte d'Ivoire": r"cote d'ivoire|ivory coast|costa do marfim",
+       'South Sudan': r'south sudan|soudan du sud|sudao do sul', 'Sudan': r'sudan|soudan|sudao|darfur', 'Guinea-Bissau': r'guinea[- ]bissau|guinee[- ]bissau|guine[- ]bissau',
+       'Equatorial Guinea': r'equatorial guinea|guinee equatoriale|guine equatorial', 'Guinea': r'guinea|guinee|guine', 'South Africa': r'south africa|afrique du sud|africa do sul',
+       'Western Sahara': r'western sahara|sahara occidental', 'Somalia': r'somalia|somalie|amisom|atmis', 'Ethiopia': r'ethiopia|ethiopie|etiopia', 'Cabo Verde': r'cabo verde|cape verde|cap-vert',
+       'Eswatini': r'eswatini|swaziland', 'Sao Tome and Principe': r'sao tome( and | et | e )principe', 'Cameroon': r'cameroon|cameroun|camaroes', 'Chad': r'chad|tchad|chade', 'Libya': r'libya|libye|libia|libyan',
+       'Egypt': r'egypt|egypte|egipto', 'Morocco': r'morocco|maroc|marrocos', 'Tunisia': r'tunisia|tunisie', 'Algeria': r'algeria|algerie|argelia', 'Mauritania': r'mauritania|mauritanie',
+       'Mozambique': r'mozambique|mocambique', 'Kenya': r'kenya|quenia', 'Rwanda': r'rwanda|ruanda', 'Comoros': r'comoros|comores|anjouan', 'Nigeria': r'nigeria', 'Tanzania': r'tanzania|tanzanie',
+       'Zambia': r'zambia|zambie', 'Gambia': r'gambia|gambie', 'Uganda': r'uganda|ouganda', 'Eritrea': r'eritrea|erythree', 'Senegal': r'senegal'}
+_ORDER = ['DR Congo', 'Central African Republic', 'South Sudan', 'Guinea-Bissau', 'Equatorial Guinea', 'South Africa', 'Western Sahara']
+CPAT = [(c, re.compile(r"(?<![\w-])(" + ALT.get(c, re.escape(plain(c))) + r")(?![\w])")) for c in _ORDER + [c for c in COUNTRY if c not in _ORDER]]
+NOTC = re.compile(r'lake chad( basin)?|gulf of guinea|golfe de guinee|niger (delta|river|basin)|papua new guinea|congo basin|university of [a-z ]+|african american')
+RPAT = {'Northern Africa': r'north(ern)? ?africa|afrique du nord|maghreb', 'Western Africa': r'west(ern)? africa|afrique de l\'ouest|ecowas',
+        'Central Africa': r'central africa(?!n)|afrique centrale|africa central|lake chad', 'Eastern Africa': r'east(ern)? africa(?!n community)|horn of africa|afrique de l\'est|\bigad\b',
+        'Southern Africa': r'southern africa|afrique australe|africa austral|\bsadc\b'}
+_anyc = '|'.join('(?:' + (ALT.get(c) or re.escape(plain(c))) + ')' for c in COUNTRY)
+VENUE = re.compile(r"(?:^|[,.–-]|\bin|\ba|\bat)\s*([a-z][a-z' -]{2,25}),? ?[,(]\s*(" + _anyc + r")(?![\w])\)?")
+
+
+def places(title, keys, spatial, study=False):
+    t = plain(title)
+    # "..., Addis Ababa, Ethiopia" is where the meeting was held, not what the document is about
+    if not study: t = VENUE.sub(lambda m: m[0] if any(p.search(m[1]) for _, p in CPAT) else ' ', t)
+    text = ' | '.join([t] + [plain(k) for k in keys] + [plain(s) for s in spatial])
+    regs = {r for r, p in RPAT.items() if re.search(r'(?<!\w)(?:' + p + ')', text)}
+    text = NOTC.sub(' ', text)
+    cs = []
+    for c, p in CPAT:
+        text, n = p.subn(' ', text)
+        if n: cs.append(c)
+    regs |= {COUNTRY[c] for c in cs}
+    if len(regs) == 5 and not cs: regs = set()
+    if 'abyei' in text: cs = list(dict.fromkeys(cs + ['Sudan', 'South Sudan'])); regs.add('Eastern Africa')
+    return sorted(cs), sorted(regs) or ['Continental']
+
+
