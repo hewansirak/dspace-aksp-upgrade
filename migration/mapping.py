@@ -16,6 +16,8 @@ def clean(s):
     s = re.sub(r'[\x00-\x08\x0b\x0c\x0e-\x1f]', '', s).replace('\xa0', ' ')
     s = re.sub(r"(?<=[A-Za-z])\ufffd(?=s\b|s? )", '’', s)
     s = re.sub(r'(?<= )[\ufffd?](?= )', '–', s)
+    s = re.sub('^\ufffd(?= ?African Union Comm)', '©', s).replace('Yaound\ufffd', 'Yaoundé').replace('Cote D\ufffdIvoire', 'Côte d’Ivoire')
+    s = re.sub('\ufffd{2,}$', '', s)
     s = s.replace('Lom\ufffd', 'Lomé').replace('\ufffdOur Africa, Our Future\ufffd', '“Our Africa, Our Future”')
     return re.sub(r'[ \t\r\n]+', ' ', s).strip().rstrip(';').strip()
 
@@ -50,7 +52,7 @@ def langs(vals, title):
         elif re.search(r' (de l\'|des|sur les?|du|et) ', t): out = ['fr']
         elif re.search(r' (sobre|da|do|uma) ', t): out = ['pt']
         elif re.search(r' (the|of|and|on|for|in) ', t): out = ['en']
-    return out
+    return out or (['en'] if re.search('[A-Za-z]{4}', title) else [])
 
 
 # ---- date --------------------------------------------------------------------------------------
@@ -152,20 +154,20 @@ def places(title, keys, spatial, study=False):
 
 # ---- subjects ----------------------------------------------------------------------------------
 RULES = '''Agenda 2063: agenda 2063
-Regional integration: regional integration|economic integration|\\bintegration|integracao
+Regional integration: regional integration|economic integration|\\bintegration|integracao|infrastructure|infrastructural|البنية التحتية
 Regional economic communities: regional economic communit|\\brecs?\\b|communautes economiques regionales|comunidades economicas regionais|ecowas|\\bsadc\\b|\\bigad\\b|comesa
 Pan-Africanism: pan-?africanis
 African diaspora: diaspora
-AU treaties and legal instruments: treat(y|ies)|protocols?\\b|protocole|protocolo|charters?\\b|\\bcharte\\b|legal instruments?|\\bratification
-Institutional reform: institutional reform|reforme institutionnelle|reforma institucional
+AU treaties and legal instruments: treat(y|ies)|protocols?\\b|protocole|protocolo|charters?\\b|\\bcharte\\b|legal instruments?|\\bratification|traites|معاهدة|legal instruments
+Institutional reform: institutional reform|reforme institutionnelle|reforma institucional|departmental structure|quota system|اصلاح المؤسس|quotas
 United Nations: united nations|security council|conseil de securite|conselho de seguranca|مجلس الامن|nations unies|nacoes unidas|au-un\\b|\\bunsc\\b|\\ba3\\b|security council members
 International cooperation and partnerships: partnership|partenariat|parceria|au-eu\\b|au-las\\b|cooperation|cooperacao|ticad|unilateral coercive|sanctions|cuba|summit with
 Peace and security: ceasefire|cessation of hostilities|\\bconflicts?\\b|peace and security|paix et (la |de )?securite|paz e seguranca|silencing the guns|psc\\b|faire taire les armes|silenciar as armas|\\bpeace\\b|السلم والامن|السلام
 Peacekeeping: peace ?keeping|peace support operation|amisom|atmis|standby force|hybrid oper|mission in (sudan|somalia|burundi)|unamid|troop
 Conflict prevention: conflict prevention|early warning|preventive diplomacy|panel of the wise|prevention des conflits
-Conflict resolution and mediation: mediation|peace process|political dialogue|conflict resolution|peace agreement|political agreement|revitalized agreement|framework agreement|high-?level implementation
+Conflict resolution and mediation: mediation|peace process|political dialogue|conflict resolution|peace agreement|political agreement|revitalized agreement|framework agreement|high-?level implementation|mediateur
 Post-conflict reconstruction: post-?conflict|peace ?building|reconstruction|reconciliation
-Terrorism and violent extremism: terroris|extremis|boko haram|shabaab|multinational joint task force|\\bg5 sahel
+Terrorism and violent extremism: terroris|extremis|boko haram|shabaab|multinational joint task force|\\bg5 sahel|الارهاب
 Organized crime: organi[sz]ed crime|money laundering|illicit financial
 Maritime security: maritime security|piracy|gulf of guinea
 Arms control and disarmament: disarmament|\\barms\\b|light weapons|illicit weapons|mine action|amnesty month|\\bddr\\b
@@ -176,69 +178,69 @@ Cybersecurity: cyber
 Border issues: border|frontier[ea]
 Governance: governance|gouvernance|governacao|\\baprm\\b|peer review|unconstitutional change|political transition|constitutional order|transition process
 Democracy: democra
-Elections: election|electoral|eleicoes|aueom
+Elections: election|electoral|eleicoes|aueom|polling|nebe officials|الانتخابات
 Constitutional law: constitution(?!al (change|order))
 Corruption: corruption|corrupcao|asset recovery|recouvrement des avoirs|recuperacao de activos|الفساد
-Human rights: human rights|droits de l'homme|direitos (do homem|humanos)|human and peoples|genocide|protection of civilians|حقوق الانسان
+Human rights: human rights|droits de l'homme|direitos (do homem|humanos)|human and peoples|genocide|protection of civilians|حقوق الانسان|\\bachpr\\b
 International criminal justice: international criminal|\\bicc\\b|penale internationale|penal internacional|hissene habre|universal jurisdiction
 Courts and judiciary: african court|\\bcourt of justice|judiciary|cour africaine|tribunal africano
 Human trafficking: trafficking|traite des
 Civil society: civil society|ecosocc|societe civile|sociedade civil|\\bngos?\\b
-Economic development: economic (development|growth|outlook|affairs)|economic analysis|\\bdevelopment goals|sustainable development|developpement durable|desenvolvimento
-Trade: \\btrade\\b|commerce|comercio
+Economic development: economic (development|growth|outlook|affairs)|economic analysis|\\bdevelopment goals|sustainable development|developpement durable|desenvolvimento|economic orthodoxy|industry and growth|التنمية
+Trade: \\btrade\\b|commerce|comercio|التجارة|aetrade
 African Continental Free Trade Area (AfCFTA): afcfta|continental free trade|zlecaf|libre-echange continentale|comercio livre continental
-Industrialization: industriali|industrial development|\\bmsmes?\\b.*industr
-Private sector and entrepreneurship: private sector|entrepreneur|\\bsmes?\\b|msmes|الموسسات الصغيرة
+Industrialization: industriali|industrial development|\\bmsmes?\\b.*industr|industrial (revolution|policy)
+Private sector and entrepreneurship: private sector|entrepreneur|\\bsmes?\\b|msmes|الموسسات الصغيرة|inclusive market
 Investment: investment|investissement
-Public finance: \\bbudget|scale of assessment|financing of the (african )?union|financement de l'union|orcamento|public finance|peace fund|الميزانية|contributions au budget
+Public finance: \\bbudget|scale of assessment|financing of the (african )?union|financement de l'union|orcamento|public finance|peace fund|الميزانية|contributions au budget|financing (of )?the union|finance \\(f15|الانصبة|تمويل الاتحاد
 Taxation: \\btax
 Debt: \\bdebt\\b|\\bdette\\b|\\bdivida\\b
 Monetary policy and banking: \\bbank(s|ing)?\\b(?! group)|monetary|monetaire|microfinance
 Macroeconomics: macroeconomic|inflation
-Employment and labour: decent work|social justice|labou?r\\b|employment|emploi|emprego|trade union
+Employment and labour: decent work|social justice|labou?r\\b|employment|emploi|emprego|trade union|العمال
 Tourism: touris
 Statistics and data: statisti|estatistic|\\bdata\\b
 Agriculture and food security: agricultur|food security|caadp|\\bnepad agri|securite alimentaire|seguranca alimentar|famine|food systems|الزراعة|الغذا
 Livestock and animal health: livestock|animal|veterinar|pastoral|rinderpest|\\bpoultry|\\bibar\\b|rabies|donkey
-Fisheries and blue economy: fisher|aquaculture|blue economy|economie bleue
+Fisheries and blue economy: fisher|aquaculture|blue economy|economie bleue|seas and oceans
 Forestry: forest
 Land and rural development: \\bland\\b(?! cruiser)|rural
 Climate change: climate|climati|clima|المناخ
-Environment: environment|desertification|great green wall|meteorolog
+Environment: environment|desertification|great green wall|meteorolog|green recovery
 Biodiversity and conservation: biodiversity|wildlife|conservation
 Water: \\bwater\\b|sanitation|\\bnile\\b
-Disaster risk management: disaster|humanitarian|humanitaire|humanitari|risques de catastrophe|sendai
+Disaster risk management: disaster|humanitarian|humanitaire|humanitari|risques de catastrophe|sendai|risk capacity|cyclone|insurance product|الانسانية
 Transport: transport|aviation|railway|air transport|yamoussoukro|\\broads?\\b
 Energy: \\benerg(y|ie|ia)\\b|electricity|renewable
-Natural resources and mining: mining|mineral|natural resources|\\boil and gas
-Information and communication technology: \\bict\\b|digital|internet|telecommunication|information technology
+Natural resources and mining: mining|mineral|natural resources|\\boil and gas|commodities
+Information and communication technology: \\bict\\b|digital|internet|telecommunication|information technology|information technologies|wikimedia|knowledge equity
 Science, technology and innovation: science|innovation|research and technolog|\\btechnology
 Artificial intelligence: artificial intelligence
 Space and earth observation: \\bspace (agency|policy|science)|outer space|gmes|earth observation
 Urban development: \\burban|\\bcities\\b|habitat
 Housing: \\bhousing
-Health: health|\\bsante\\b|\\bsaude\\b|africa cdc|medicine|malaria|tubercul|vaccin|الصحة|كوفيد|antimicrob
-HIV/AIDS: \\bhiv|\\baids\\b|\\bsida\\b
-Epidemics and public health emergencies: epidemic|pandem|ebola|covid|outbreak
-Nutrition: nutrition|school feeding
+Health: health|\\bsante\\b|\\bsaude\\b|africa cdc|medicine|malaria|tubercul|vaccin|الصحة|كوفيد|antimicrob|hospital|patient|contracepti|antenatal|immuni[sz]ation|polio|الملاريا|الادوية|ايبولا
+HIV/AIDS: \\bhiv|\\baids\\b|\\bsida\\b|الايدز|antiretroviral
+Epidemics and public health emergencies: epidemic|pandem|ebola|covid|outbreak|ايبولا|كوفيد
+Nutrition: nutrition|school feeding|food fortification|biofortif|التغذية
 Education: education|educacao|\\bschools?\\b|enseignement|التعليم
 Higher education: higher education|universit(y|ies)|pan-?african university|scholarship
-Skills and vocational training: vocational|\\btvet|skills|capacity (building|development)
+Skills and vocational training: vocational|\\btvet|skills|capacity (building|development)|capacity building foundation
 Gender: gender|\\bgenre\\b|\\bgenero\\b
-Women: \\bwom[ea]n|\\bgirls?\\b|femmes|mulher|resolution 1325
+Women: \\bwom[ea]n|\\bgirls?\\b|femmes|mulher|resolution 1325|المراة
 Violence against women: violence against wom|female genital|\\bfgm\\b|child marriage
-Youth: youth|jeunes|juventude|الشباب
+Youth: youth|jeunes|juventude|الشباب|fellowship
 Children: child|enfant|crianca|الاطفال
 Persons with disabilities: disabilit|albinism
 Population: population|demographic
-Migration and refugees: migra|refugee|refugie|refugiad|displaced|free movement|dadaab|\\biom\\b|deslocad|اللاجيين|الهجرة
+Migration and refugees: migra|refugee|refugie|refugiad|displaced|free movement|dadaab|\\biom\\b|deslocad|اللاجيين|الهجرة|المهاجرين
 Poverty and inequality: poverty|inequalit
 Social protection: social protection|older persons|social affairs
 Sport: \\bsports?\\b|football|\\bgames\\b
-Culture and arts: \\bcultur(e|al)\\b|\\barts?\\b(?!\\.)|creative
+Culture and arts: \\bcultur(e|al)\\b|\\barts?\\b(?!\\.)|creative|الفنون|الثقافة
 Cultural heritage: heritage|patrimoine
 History: \\bhistory\\b|anniversary
-Colonialism and liberation movements: coloni|decoloni|liberation|self-determination|western sahara|chagos|palestin
+Colonialism and liberation movements: coloni|decoloni|liberation|self-determination|western sahara|chagos|palestin|mandela|فلسطين
 Slavery and slave trade: slave
 Languages: \\blanguages?\\b
 Religion: religio|\\bislam
@@ -246,7 +248,9 @@ Media and communication: \\bmedia\\b|journalis
 Libraries and archives: librar|\\barchives?\\b
 African Union: statute|appointment of|election of (the (chair|deputy|member|president|comm)|one|two|three|four|five|six|seven|eight|nine|ten|eleven|fifteen|\\()|candidat|working methods|date and venue|dates? (et|and) lieu|observer status
 Women: wps\\b
-Foreign policy and international relations: foreign policy|international relations|diploma(cy|tic)'''
+Foreign policy and international relations: foreign policy|international relations|diploma(cy|tic)|non-aligned|\\bbrics\\b|situation (in|au|du|en)
+Agenda 2063: africa we want|post-2015|post 2015
+International law: administrative tribunal|aucil|commission on international law|international law'''
 PAT = [(l.split(': ', 1)[0], re.compile(l.split(': ', 1)[1])) for l in RULES.split('\n')]
 assert all(s in SUBJECTS for s, _ in PAT), [s for s, _ in PAT if s not in SUBJECTS]
 # Elections and appointments inside the AU are not public elections
@@ -267,6 +271,7 @@ def subjects(title, keys, typ, collection):
         for s, p in PAT:
             if p.search(txt): out[s] += w
     if collection == 'AKSP/8': out['Peace and security'] += 3
+    if collection == 'AKSP/55': out['Health'] += 1   # these theses come from Ethiopian public health schools
     if collection == 'AKSP/31' and typ != 'Thesis': out['Livestock and animal health'] += 2
     if typ in ('Decision', 'Declaration', 'Resolution', 'Recommendation') and collection in ('AKSP/3', 'AKSP/4', 'AKSP/7', 'AKSP/9'):
         out['AU decisions and declarations'] += 5
