@@ -53,3 +53,31 @@ def langs(vals, title):
     return out
 
 
+# ---- date --------------------------------------------------------------------------------------
+def date(vals, urls=()):
+    for v in vals:
+        v = re.sub(r'\s+', ' ', v.strip().strip('[]'))
+        r = None
+        if m := re.fullmatch(r'(\d{1,2})/(\d{1,2})/(\d{4})', v):      # PAPS dates are month/day/year
+            a, b, y = int(m[1]), int(m[2]), int(m[3])
+            if a > 12: a, b = b, a
+            r = f'{y:04}-{a:02}-{b:02}'
+        elif re.fullmatch(r'\d{4}(-\d\d){0,2}', v): r = v
+        else:
+            for f in ('%d-%B-%Y', '%d %B %Y', '%a, %d %b %Y %H:%M:%S %z', '%B %d, %Y'):
+                try: r = datetime.strptime(v, f).strftime('%Y-%m-%d'); break
+                except ValueError: pass
+            if not r and (m := re.search(r'\b(19|20)\d\d\b', v)): r = m[0]
+        if not r: continue
+        p = r.split('-')
+        if not 1900 <= int(p[0]) <= 2026: continue
+        try: datetime(int(p[0]), int(p[1]) if len(p) > 1 else 1, int(p[2]) if len(p) > 2 else 1)
+        except ValueError: r = p[0]
+        if len(r) == 4:                                                # au.int links carry the exact day
+            for u in urls:
+                if (m := re.search(r'/((?:19|20)\d\d)(\d\d)(\d\d)/', u)) and m[1] == r and 1 <= int(m[2]) <= 12 and 1 <= int(m[3]) <= 31:
+                    return f'{m[1]}-{m[2]}-{m[3]}'
+        return r
+    return None
+
+
