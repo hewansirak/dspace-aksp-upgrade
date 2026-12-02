@@ -16,3 +16,4 @@ __pycache__/
 /dspace10/config/orig/docker-compose.day1.yml
 /reports/
 /harvest/probe.json
+/nightly-backup/
