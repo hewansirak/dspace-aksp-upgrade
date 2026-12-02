@@ -20,3 +20,20 @@ def clean(s):
     return re.sub(r'[ \t\r\n]+', ' ', s).strip().rstrip(';').strip()
 
 
+# ---- collections -------------------------------------------------------------------------------
+COLL = [(r'^Conference and Pub', 9), (r'\(PAPS\)', 8), (r'\(DIC\)', 10), (r'^Bureau of the Chair', 6), (r'^Office of the Secretary', 7),
+        (r'^The Executive Council', 4), (r'^Assembly', 3), (r'IBAR', 31), (r'^African Development Bank', 46), (r'ACBF', 33), (r'AHRM', 17),
+        (r'SAIIA', 49), (r'Pan-African Parl', 27), (r'ETIM', 12), (r'Brussels|Representational Mission', 22), (r'APRM', 30),
+        (r'^Office of Strategic', 19), (r'ESTI', 13), (r'HHS', 14), (r'^Agriculture', 11), (r'^Civil Society', 20), (r'^Women', 16),
+        (r'UNISA', 54), (r'Leiden', 52), (r'COMESA', 38), (r'NEPAD', 29), (r'^Infrastructure', 15), (r'ECDPM', 51), (r'Maghreb', 37),
+        (r'ACERWC', 26), (r'ACCORD', 50), (r'Legal Counsel', 18), (r'Advisory Board on Corr', 25), (r'ECOWAS', 40), (r'^Thesis', 55),
+        (r'^Medical', 21), (r'ADEA', 53), (r'ACHPR', 24), (r'SADC', 42), (r'ACSRT', 34), (r'IGAD', 41), (r'ECOSOCC', 32),
+        (r'East African Community', 39), (r'AU Foundation', 35)]
+
+
+def coll(name):
+    for p, n in COLL:
+        if re.search(p, name): return f'AKSP/{n}'
+    raise KeyError(name)
+
+
