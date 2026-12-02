@@ -1,0 +1,147 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<node id="aksp" label="AKSP Subjects">
+<isComposedBy>
+<node id="g1" label="African Union &amp; Integration">
+<isComposedBy>
+<node id="s1" label="African Union"/>
+<node id="s2" label="Agenda 2063"/>
+<node id="s3" label="Regional integration"/>
+<node id="s4" label="Regional economic communities"/>
+<node id="s5" label="Pan-Africanism"/>
+<node id="s6" label="African diaspora"/>
+<node id="s7" label="AU treaties and legal instruments"/>
+<node id="s8" label="AU decisions and declarations"/>
+<node id="s9" label="Institutional reform"/>
+<node id="s10" label="Foreign policy and international relations"/>
+<node id="s11" label="United Nations"/>
+<node id="s12" label="International cooperation and partnerships"/>
+</isComposedBy>
+</node>
+<node id="g2" label="Peace &amp; Security">
+<isComposedBy>
+<node id="s13" label="Peace and security"/>
+<node id="s14" label="Peacekeeping"/>
+<node id="s15" label="Conflict prevention"/>
+<node id="s16" label="Conflict resolution and mediation"/>
+<node id="s17" label="Post-conflict reconstruction"/>
+<node id="s18" label="Terrorism and violent extremism"/>
+<node id="s19" label="Organized crime"/>
+<node id="s20" label="Maritime security"/>
+<node id="s21" label="Arms control and disarmament"/>
+<node id="s22" label="Nuclear energy and weapons"/>
+<node id="s23" label="Military and defence"/>
+<node id="s24" label="Security sector reform"/>
+<node id="s25" label="Private security"/>
+<node id="s26" label="Cybersecurity"/>
+<node id="s27" label="Border issues"/>
+</isComposedBy>
+</node>
+<node id="g3" label="Governance, Law &amp; Human Rights">
+<isComposedBy>
+<node id="s28" label="Governance"/>
+<node id="s29" label="Democracy"/>
+<node id="s30" label="Elections"/>
+<node id="s31" label="Constitutional law"/>
+<node id="s32" label="Public administration"/>
+<node id="s33" label="Corruption"/>
+<node id="s34" label="Human rights"/>
+<node id="s35" label="International law"/>
+<node id="s36" label="International criminal justice"/>
+<node id="s37" label="Criminal justice"/>
+<node id="s38" label="Courts and judiciary"/>
+<node id="s39" label="Crime and crime prevention"/>
+<node id="s40" label="Policing"/>
+<node id="s41" label="Prisons"/>
+<node id="s42" label="Victims of crime"/>
+<node id="s43" label="Drugs"/>
+<node id="s44" label="Human trafficking"/>
+<node id="s45" label="Civil society"/>
+</isComposedBy>
+</node>
+<node id="g4" label="Economy, Trade &amp; Industry">
+<isComposedBy>
+<node id="s46" label="Economic development"/>
+<node id="s47" label="Trade"/>
+<node id="s48" label="African Continental Free Trade Area (AfCFTA)"/>
+<node id="s49" label="Industrialization"/>
+<node id="s50" label="Private sector and entrepreneurship"/>
+<node id="s51" label="Investment"/>
+<node id="s52" label="Public finance"/>
+<node id="s53" label="Taxation"/>
+<node id="s54" label="Debt"/>
+<node id="s55" label="Monetary policy and banking"/>
+<node id="s56" label="Macroeconomics"/>
+<node id="s57" label="Employment and labour"/>
+<node id="s58" label="Tourism"/>
+<node id="s59" label="Development aid"/>
+<node id="s60" label="Statistics and data"/>
+</isComposedBy>
+</node>
+<node id="g5" label="Agriculture, Environment &amp; Climate">
+<isComposedBy>
+<node id="s61" label="Agriculture and food security"/>
+<node id="s62" label="Livestock and animal health"/>
+<node id="s63" label="Fisheries and blue economy"/>
+<node id="s64" label="Forestry"/>
+<node id="s65" label="Land and rural development"/>
+<node id="s66" label="Climate change"/>
+<node id="s67" label="Environment"/>
+<node id="s68" label="Biodiversity and conservation"/>
+<node id="s69" label="Water"/>
+<node id="s70" label="Disaster risk management"/>
+</isComposedBy>
+</node>
+<node id="g6" label="Infrastructure, Energy &amp; Technology">
+<isComposedBy>
+<node id="s71" label="Transport"/>
+<node id="s72" label="Energy"/>
+<node id="s73" label="Natural resources and mining"/>
+<node id="s74" label="Information and communication technology"/>
+<node id="s75" label="Science, technology and innovation"/>
+<node id="s76" label="Artificial intelligence"/>
+<node id="s77" label="Space and earth observation"/>
+<node id="s78" label="Urban development"/>
+<node id="s79" label="Housing"/>
+</isComposedBy>
+</node>
+<node id="g7" label="Health, Education &amp; Society">
+<isComposedBy>
+<node id="s80" label="Health"/>
+<node id="s81" label="HIV/AIDS"/>
+<node id="s82" label="Epidemics and public health emergencies"/>
+<node id="s83" label="Nutrition"/>
+<node id="s84" label="Education"/>
+<node id="s85" label="Higher education"/>
+<node id="s86" label="Teacher education"/>
+<node id="s87" label="Literacy"/>
+<node id="s88" label="Skills and vocational training"/>
+<node id="s89" label="Gender"/>
+<node id="s90" label="Women"/>
+<node id="s91" label="Violence against women"/>
+<node id="s92" label="Youth"/>
+<node id="s93" label="Children"/>
+<node id="s94" label="Persons with disabilities"/>
+<node id="s95" label="Population"/>
+<node id="s96" label="Migration and refugees"/>
+<node id="s97" label="Poverty and inequality"/>
+<node id="s98" label="Social protection"/>
+<node id="s99" label="Sport"/>
+</isComposedBy>
+</node>
+<node id="g8" label="Culture, History &amp; Information">
+<isComposedBy>
+<node id="s100" label="Culture and arts"/>
+<node id="s101" label="Cultural heritage"/>
+<node id="s102" label="History"/>
+<node id="s103" label="Colonialism and liberation movements"/>
+<node id="s104" label="Slavery and slave trade"/>
+<node id="s105" label="Languages"/>
+<node id="s106" label="Literature"/>
+<node id="s107" label="Religion"/>
+<node id="s108" label="Media and communication"/>
+<node id="s109" label="Libraries and archives"/>
+<node id="s110" label="Future studies and forecasting"/>
+</isComposedBy>
+</node>
+</isComposedBy>
+</node>
