@@ -112,3 +112,14 @@ blk = sub(r'<property name="searchFilters">.*?</property>', '<property name="sea
           + '<ref bean="searchFilterContentInOriginalBundle"/>\n<ref bean="searchFilterFileNameInOriginalBundle"/>\n</list></property>', blk)
 W('discovery.xml', d[:i] + blk + d[j:])
 
+# 5. settings
+W('local.cfg', '''# AKSP settings. Secrets and addresses come from docker-compose.yml and .env.
+webui.browse.index.4 = subject:metadata:dc.subject:text
+webui.browse.index.5 = country:metadata:dc.coverage.spatial:text
+webui.browse.index.6 = doctype:metadata:dc.type:text
+vocabulary.plugin.aksp-subjects.hierarchy.store = false
+vocabulary.plugin.aksp-subjects.hierarchy.suggest = true
+''')
+for f in ['aksp-subjects.xml', 'aksp-types.xml', 'submission-forms.xml', 'discovery.xml']:
+    M.parse(f'{H}/{f}')
+print('ok', n, 'subjects', len(TYPES), 'types', len(COUNTRY), 'countries')
