@@ -1,0 +1,16 @@
+# Passwords
+.env
+# Backups, old records and files: never in git
+/Backup/
+/work/
+/migration/au.jsonl
+/migration/saf/
+*.dump
+*.tar.gz
+# Internal notes and partner content
+/AKSP-DSpace10-Plan.md
+/metadata-test/iss-sample-*.csv
+# Not needed
+__pycache__/
+/dspace10/config/orig/nsi.xml
+/dspace10/config/orig/docker-compose.day1.yml
