@@ -81,3 +81,35 @@ def date(vals, urls=()):
     return None
 
 
+# ---- type --------------------------------------------------------------------------------------
+TMAP = {'Communiqué': r'communique', 'Press release or statement': r'press (release|statement)|^news$|rss feed', 'Annual report': r'annual report',
+        'Programme of work': r'programme', 'Newsletter or bulletin': r'newsletter|bulletin|monthly brief', 'Thesis': r'thesis|diss',
+        'Concept note': r'concept note', 'Speech or statement': r'statement|speech', 'Book chapter': r'book chapter', 'Book': r'^book',
+        'Declaration': r'declaration', 'Decision': r'decision', 'Agreement or treaty': r'treat|protocol|agreement',
+        'Briefing note': r'^brief|briefing note', 'Report': r'report|conclusion|summary record|field mission|lessons|executive summary',
+        'Journal or magazine': r'e-journal|magazine', 'Article': r'article', 'Audio or video': r'audio|video', 'Working paper': r'working paper|discussion paper|research paper|conference paper',
+        'Policy or strategy': r'policy|framework', 'Rules and procedures': r'procedures|guidance', 'Conference document': r'conference',
+        'Presentation': r'presentation', 'Dataset': r'dataset', 'Image or map': r'image|map'}
+
+
+def dtype(vals, num, title):
+    t = plain(title)
+    if any(v == 'Conference documents' for v in vals):
+        k = plain(num or '')
+        if re.search(r'\bdecl\b', k): return 'Declaration'
+        if re.search(r'\bdec\b', k): return 'Decision'
+        if re.search(r'\bres\b', k): return 'Resolution'
+        if re.search(r'^(decision|decisao)|قرار|^مقرر', t): return 'Decision'
+        if re.search(r'^(charter|statute|protocol|convention|treaty|constitutive act|african charter|revised constitution|agreement)\b', t): return 'Agreement or treaty'
+        if re.search(r'^declara|^اعلان', t): return 'Declaration'
+        if re.search(r'^resolu', t): return 'Resolution'
+        if re.search(r'^recomm', t): return 'Recommendation'
+        return 'Conference document'
+    # the most specific old value wins: "Open Session" + "Press Statement" is a press statement
+    for new, p in TMAP.items():
+        if any(re.search(p, plain(v)) for v in vals): return new
+    for new, p in (('Communiqué', '^communique'), ('Press release or statement', '^press'), ('Report', r'^report|\breport (of|on)\b'), ('Agreement or treaty', '^(protocol|treaty|african charter)')):
+        if re.search(p, t): return new
+    return 'Other'
+
+
