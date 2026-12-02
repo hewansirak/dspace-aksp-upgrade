@@ -14,3 +14,4 @@
 __pycache__/
 /dspace10/config/orig/nsi.xml
 /dspace10/config/orig/docker-compose.day1.yml
+/reports/
