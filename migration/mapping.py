@@ -274,3 +274,88 @@ def subjects(title, keys, typ, collection):
     return [s for s, _ in out.most_common(6)] or ['African Union']
 
 
+# ---- whole record --------------------------------------------------------------------------------
+NUM = re.compile(r'\([IVXLCDM\s]{1,12}\)|^(EX|Assembly|Ext|PSC|STC|MYCM)\b', re.I)
+NAMES = {'African Union Commission Department of Office of the Secretary General of the Commission': 'African Union Commission. Office of the Secretary General',
+         'African Union Commission Department of Conference Management and Publication': 'African Union Commission. Conference Management and Publications',
+         'African Union Commission Department of Conference Services': 'African Union Commission. Conference Management and Publications',
+         'African Union Commission Department of Information and Communication': 'African Union Commission. Information and Communication',
+         'African Union Office of the Secretary to the Commission': 'African Union Commission. Office of the Secretary General',
+         'Political Affairs, Peace and Security (PAPS)': 'African Union Commission. Political Affairs, Peace and Security',
+         'Peace and Security Council': 'African Union. Peace and Security Council', 'Assembly of the Union': 'African Union. Assembly',
+         'AFRICAN UNION COMMISSION': 'African Union Commission', 'Pan African Parliament': 'Pan-African Parliament'}
+KEEP = {'dc.contributor.editor': None, 'dc.contributor.other': None, 'dc.description.abstract': None, 'dc.description.sponsorship': None, 'dc.identifier.isbn': None, 'dc.identifier.issn': None,
+        'dc.identifier.citation': None, 'dc.identifier.doi': None, 'dc.relation.uri': None, 'dc.relation.hasversion': None, 'dc.format.extent': None, 'dc.description': None,
+        'dc.title.alternative': None, 'akb.paralleltitle': 'dc.title.alternative', 'akb.ParallelTitle': 'dc.title.alternative', 'akb.translatedtitle': 'dc.title.alternative',
+        'dc.relation.ispartof': None, 'dc.relation.ispartofseries': None, 'dc.contributor': 'dc.contributor.other', 'dc.contributor.creator': 'dc.contributor.author',
+        'dc.title.conference': 'aksp.conference.name', 'dc.coverage.conferenceplace': 'aksp.conference.place', 'dc.rights.license': 'dc.rights',
+        'akb.intellectualproperty': 'dc.rights', 'dc.title.journal': 'dc.relation.ispartof'}
+JUNK = {'-', '--', 'abstract(french)', 'abstract(swahili)', 'n.d.', 'yes', 'no', 'none', 'n/a', ''}
+
+
+def convert(r, today):
+    md = collections.defaultdict(list)
+    for k, v in r['md']:
+        v = clean(v or '')
+        if v.lower() not in JUNK: md[k].append(v)
+    out = []
+    def add(k, v):
+        if v and (k, v) not in out: out.append((k, v))
+    own = coll(r['coll'].replace('\xa0', ' '))
+    conf = 'Conference documents' in md['dc.type']
+    ts = md['dc.title'] or ['Untitled']
+    title = ', '.join(dict.fromkeys(ts)) if conf else ts[0]
+    add('dc.title', title)
+    if not conf:
+        for t in ts[1:]: add('dc.title.alternative', t)
+    for a in md['dc.contributor.author']: add('dc.contributor.author', NAMES.get(a, a))
+    pub = md['dc.publisher']
+    for p in pub: add('dc.publisher', 'African Union Commission' if p.startswith('African Union Commission') or p == 'AFRICAN UNION COMMISSION' else p)
+    nums = [n for n in md['akb.documentrefernce'] + md['dc.subject.classification'] + md['dc.identifier.other'] if NUM.search(n)]
+    for n in nums: add('aksp.document.number', n)
+    for n in md['dc.identifier.other']:
+        if n not in nums: add('dc.identifier.other', n)
+    urls = [u for u in md['dc.source.uri'] + md['dc.identifier.uri'] if re.match(r'(https?://|www\.)', u) and 'akb.au.int' not in u and not re.match(r'https?://10\.', u)]
+    add('dc.date.issued', date(md['dc.date.issued'] + md['dc.date'] + md['dc.date.year1'], urls))
+    typ = dtype(md['dc.type'], nums[0] if nums else '', title)
+    add('dc.type', typ)
+    for t in md['dc.type']: add('aksp.type.original', t)
+    if own == 'AKSP/31' and typ == 'Thesis': own = 'AKSP/55'   # university theses were filed under AU-IBAR
+    ls = langs(md['dc.language.iso'], title)
+    for l in ls: add('dc.language.iso', l); add('dc.language', LANGS[l])
+    keys = md['dc.subject'] + md['dc.subject.other'] + md['dcterms.subject'] + md['dc.subject.ddc']
+    cs, regs = places(title, keys, md['dc.coverage.spatial'] + md['dc.coverage'], typ in ('Thesis', 'Article', 'Book'))
+    subj = subjects(title + ' ' + ' '.join(md['dc.title.alternative'] if own != 'AKSP/9' else []), keys, typ, own)
+    for c in cs: add('dc.coverage.spatial', c)
+    for c in regs: add('aksp.region', c)
+    for s in subj: add('dc.subject', s)
+    for k in keys: add('aksp.keyword.original', k)
+    for k, to in KEEP.items():
+        for v in md[k]: add(to or k, v)
+    for p in md['dc.publication.place']: add('aksp.conference.place' if conf else 'aksp.publication.place', p)
+    for u in urls: add('dc.source.uri', u if u.startswith('http') else 'https://' + u)
+    add('aksp.source.name', 'African Union Knowledge Base (AKB)')
+    add('aksp.source.id', r['handle'])
+    add('aksp.source.date', today)
+    cols = list(dict.fromkeys([own] + [coll(c.replace('\xa0', ' ')) for c in r['also'] or []]))
+    return {'handle': r['handle'], 'md': out, 'cols': cols, 'files': r['files'] or []}
+
+
+def get(rec, k): return [v for a, v in rec['md'] if a == k]
+
+
+def share_between_languages(recs):
+    """Arabic, French and Portuguese versions take subjects and places from the English version of the same document."""
+    en = {}  # the first Arabic batch (below AKB/80000) has document numbers off by one, so it is skipped
+    key = lambda r: re.sub(r'\W', '', get(r, 'aksp.document.number')[0]).lower() if get(r, 'aksp.document.number') else None
+    for r in recs:
+        if key(r) and get(r, 'dc.language.iso')[:1] == ['en'] and r['cols'][0] in ('AKSP/3', 'AKSP/4', 'AKSP/7', 'AKSP/9'): en.setdefault(key(r), r)
+    n = 0
+    for r in recs:
+        l = get(r, 'dc.language.iso')
+        if key(r) in en and l and 'en' not in l and not (l == ['ar'] and int(r['handle'].split('/')[1]) < 80000) and r['cols'][0] in ('AKSP/3', 'AKSP/4', 'AKSP/7', 'AKSP/9'):
+            e = en[key(r)]
+            f = ('dc.subject', 'dc.coverage.spatial', 'aksp.region')
+            r['md'] = [x for x in r['md'] if x[0] not in f] + [x for x in e['md'] if x[0] in f]
+            n += 1
+    return n
