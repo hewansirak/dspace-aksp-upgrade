@@ -119,7 +119,27 @@ webui.browse.index.5 = country:metadata:dc.coverage.spatial:text
 webui.browse.index.6 = doctype:metadata:dc.type:text
 vocabulary.plugin.aksp-subjects.hierarchy.store = false
 vocabulary.plugin.aksp-subjects.hierarchy.suggest = true
+
+# Warn when a new record has the same title as an existing one
+duplicate.enable = true
+
+# Only AU staff can sign up by themselves (needs email, which is off for now)
+authentication-password.domain.valid = @africanunion.org, @africa-union.org
+
+# Everything is public, so there is no "request a copy"
+request.item.type =
+
+# Names shown to browsers and other systems
+websvc.opensearch.shortname = AKSP
+websvc.opensearch.samplequery = peace and security
+websvc.opensearch.tags = African Union knowledge
 ''')
-for f in ['aksp-subjects.xml', 'aksp-types.xml', 'submission-forms.xml', 'discovery.xml']:
+# 6. submission steps: show possible duplicates before the upload
+t = R('item-submission.xml')
+i = t.index('<submission-process name="traditional">')
+k = t.index('<!-- <step id="duplicates"/> -->', i)
+W('item-submission.xml', t[:k] + '<step id="duplicates"/>' + t[k + len('<!-- <step id="duplicates"/> -->'):])
+
+for f in ['item-submission.xml', 'aksp-subjects.xml', 'aksp-types.xml', 'submission-forms.xml', 'discovery.xml']:
     M.parse(f'{H}/{f}')
 print('ok', n, 'subjects', len(TYPES), 'types', len(COUNTRY), 'countries')
