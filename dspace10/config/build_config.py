@@ -85,3 +85,30 @@ b = (b.replace('<vocabulary>srsc</vocabulary>', '<vocabulary closed="true">aksp-
      .replace('</form>', extra + '</form>', 1))
 W('submission-forms.xml', a[:i] + p1 + '<form name="traditionalpagetwo">' + b)
 
+# 4. search filters
+d = R('discovery.xml')
+
+
+def bean(i, f, m, n=5):
+    return (f'<bean id="{i}" class="org.dspace.discovery.configuration.DiscoverySearchFilterFacet">\n'
+            f'<property name="indexFieldName" value="{f}"/><property name="metadataFields"><list><value>{m}</value></list></property>\n'
+            f'<property name="facetLimit" value="{n}"/><property name="sortOrderSidebar" value="COUNT"/><property name="sortOrderFilterPage" value="COUNT"/>\n'
+            '<property name="isOpenByDefault" value="false"/><property name="pageSize" value="10"/></bean>\n')
+
+
+new = bean('akspCountry', 'country', 'dc.coverage.spatial', 8) + bean('akspRegion', 'region', 'aksp.region', 6) + bean('akspType', 'doctype', 'dc.type', 8) + bean('akspLanguage', 'language', 'dc.language')
+d = d.replace('<bean id="searchFilterIssued"', new + '<bean id="searchFilterIssued"', 1)
+i = d.index('<bean id="searchFilterSubject"')
+j = d.index('</bean>', i)
+d = d[:i] + (d[i:j].replace('HierarchicalSidebarFacetConfiguration', 'DiscoverySearchFilterFacet').replace('dc.subject.*', 'dc.subject')
+             .replace('<property name="splitter" value="::"/>', '').replace('name="facetLimit" value="5"', 'name="facetLimit" value="10"')) + d[j:]
+i = d.index('<bean id="defaultConfiguration"')
+j = d.index('<bean id="communityConfiguration"')
+blk = d[i:j]
+six = ''.join(f'<ref bean="{b}"/>\n' for b in ['akspCountry', 'akspRegion', 'searchFilterSubject', 'akspType', 'akspLanguage', 'searchFilterIssued'])
+blk = sub(r'<property name="sidebarFacets">.*?</property>', '<property name="sidebarFacets"><list>\n' + six
+          + '<ref bean="searchFilterAuthor"/>\n<ref bean="searchFilterContentInOriginalBundle"/>\n</list></property>', blk)
+blk = sub(r'<property name="searchFilters">.*?</property>', '<property name="searchFilters"><list>\n<ref bean="searchFilterTitle"/>\n<ref bean="searchFilterAuthor"/>\n' + six
+          + '<ref bean="searchFilterContentInOriginalBundle"/>\n<ref bean="searchFilterFileNameInOriginalBundle"/>\n</list></property>', blk)
+W('discovery.xml', d[:i] + blk + d[j:])
+
