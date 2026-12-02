@@ -30,7 +30,7 @@ def write(rec, d):
             n = base[:100].strip() + ext
             while n.lower() in used: n = base[:95].strip() + f' {len(used) + 1}' + ext
             used.add(n.lower())
-            shutil.copyfile(src, f'{d}/{n}')
+            os.link(src, f'{d}/{n}')                                  # no second copy on disk
             f.write(f'{n}\tbundle:ORIGINAL\n')
 
 
