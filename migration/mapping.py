@@ -308,7 +308,7 @@ def convert(r, today):
     add('dc.title', title)
     if not conf:
         for t in ts[1:]: add('dc.title.alternative', t)
-    for a in md['dc.contributor.author']: add('dc.contributor.author', NAMES.get(a, a))
+    for a in md['dc.contributor.author']: add('dc.contributor.author', NAMES.get(a) or re.sub('^African Union Commission Department of ', 'African Union Commission. ', a))
     pub = md['dc.publisher']
     for p in pub: add('dc.publisher', 'African Union Commission' if p.startswith('African Union Commission') or p == 'AFRICAN UNION COMMISSION' else p)
     nums = [n for n in md['akb.documentrefernce'] + md['dc.subject.classification'] + md['dc.identifier.other'] if NUM.search(n)]
