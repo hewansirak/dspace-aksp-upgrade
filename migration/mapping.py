@@ -37,3 +37,19 @@ def coll(name):
     raise KeyError(name)
 
 
+# ---- language ----------------------------------------------------------------------------------
+LMAP = {'english': 'en', 'en': 'en', 'eng': 'en', 'french': 'fr', 'fr': 'fr', 'fre': 'fr', 'arabic': 'ar', 'ar': 'ar', 'portuguese': 'pt',
+        'portugues': 'pt', 'potuguese': 'pt', 'portuguese, international': 'pt', 'pt': 'pt', 'spanish': 'es', 'swahili': 'sw', 'sw': 'sw'}
+
+
+def langs(vals, title):
+    out = list(dict.fromkeys(LMAP[v.lower().strip()] for v in vals if v.lower().strip() in LMAP))
+    if not out:
+        t = ' ' + plain(title) + ' '
+        if re.search('[\u0600-\u06ff]', title): out = ['ar']
+        elif re.search(r' (de l\'|des|sur les?|du|et) ', t): out = ['fr']
+        elif re.search(r' (sobre|da|do|uma) ', t): out = ['pt']
+        elif re.search(r' (the|of|and|on|for|in) ', t): out = ['en']
+    return out
+
+
