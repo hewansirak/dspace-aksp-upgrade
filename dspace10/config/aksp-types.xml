@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<dspace-dc-types>
+<dc-schema><name>aksp</name><namespace>http://akb.au.int/namespace/aksp/</namespace></dc-schema>
+<dc-type><schema>aksp</schema><element>region</element><scope_note>AU region, derived from the country</scope_note></dc-type>
+<dc-type><schema>aksp</schema><element>keyword</element><qualifier>original</qualifier><scope_note>Keywords as written by the source</scope_note></dc-type>
+<dc-type><schema>aksp</schema><element>type</element><qualifier>original</qualifier><scope_note>Document type as written by the source</scope_note></dc-type>
+<dc-type><schema>aksp</schema><element>conference</element><qualifier>name</qualifier><scope_note>Meeting or conference name</scope_note></dc-type>
+<dc-type><schema>aksp</schema><element>conference</element><qualifier>place</qualifier><scope_note>Meeting or conference place</scope_note></dc-type>
+<dc-type><schema>aksp</schema><element>source</element><qualifier>name</qualifier><scope_note>Repository the record came from</scope_note></dc-type>
+<dc-type><schema>aksp</schema><element>source</element><qualifier>id</qualifier><scope_note>Identifier of the record in that repository</scope_note></dc-type>
+<dc-type><schema>aksp</schema><element>source</element><qualifier>date</qualifier><scope_note>Date the record was copied or harvested</scope_note></dc-type>
+<dc-type><schema>aksp</schema><element>publication</element><qualifier>place</qualifier><scope_note>Place of publication</scope_note></dc-type>
+<dc-type><schema>aksp</schema><element>document</element><qualifier>number</qualifier><scope_note>AU document number</scope_note></dc-type>
+</dspace-dc-types>

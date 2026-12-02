@@ -29,3 +29,20 @@ for i, (k, v) in enumerate(g.items(), 1):
     x += '</isComposedBy>\n</node>\n'
 W('aksp-subjects.xml', x + '</isComposedBy>\n</node>\n')
 
+# 2. extra metadata fields
+F = [('region', '', 'AU region, derived from the country'),
+     ('keyword', 'original', 'Keywords as written by the source'),
+     ('type', 'original', 'Document type as written by the source'),
+     ('conference', 'name', 'Meeting or conference name'),
+     ('conference', 'place', 'Meeting or conference place'),
+     ('source', 'name', 'Repository the record came from'),
+     ('source', 'id', 'Identifier of the record in that repository'),
+     ('source', 'date', 'Date the record was copied or harvested'),
+     ('publication', 'place', 'Place of publication'),
+     ('document', 'number', 'AU document number')]
+x = ('<?xml version="1.0" encoding="UTF-8"?>\n<dspace-dc-types>\n<dc-schema><name>aksp</name>'
+     '<namespace>http://akb.au.int/namespace/aksp/</namespace></dc-schema>\n')
+for e, q, s in F:
+    x += f'<dc-type><schema>aksp</schema><element>{e}</element>' + (f'<qualifier>{q}</qualifier>' if q else '') + f'<scope_note>{s}</scope_note></dc-type>\n'
+W('aksp-types.xml', x + '</dspace-dc-types>\n')
+
