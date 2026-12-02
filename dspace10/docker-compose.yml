@@ -1,0 +1,79 @@
+# New AKSP, DSpace 10.1. Ports are reachable from this PC only (127.0.0.1).
+name: aksp
+services:
+  db:
+    image: postgres:15
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: dspace
+      POSTGRES_USER: dspace
+      POSTGRES_PASSWORD: ${DB_PASSWORD:?missing in .env}
+    volumes: ["pgdata:/var/lib/postgresql/data"]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U dspace -d dspace"]
+      interval: 5s
+      retries: 30
+  solr:
+    image: dspace/dspace-solr:dspace-10.1
+    restart: unless-stopped
+    user: root
+    working_dir: /var/solr/data
+    volumes: ["solr_data:/var/solr/data"]
+    entrypoint:
+      - /bin/bash
+      - -c
+      - |
+        init-var-solr
+        for c in authority oai search statistics qaevent suggestion audit; do
+          precreate-core $$c /opt/solr/server/solr/configsets/$$c
+          cp -r /opt/solr/server/solr/configsets/$$c/* $$c
+        done
+        chown -R solr:solr /var/solr
+        exec runuser -u solr -- solr-foreground
+  dspace:
+    image: dspace/dspace:dspace-10.1
+    restart: unless-stopped
+    depends_on:
+      db: {condition: service_healthy}
+      solr: {condition: service_started}
+    environment:
+      dspace__P__name: African Union Knowledge Sharing Platform
+      dspace__P__server__P__url: http://localhost:8080/server
+      dspace__P__server__P__ssr__P__url: http://dspace:8080/server
+      dspace__P__ui__P__url: http://localhost:4000
+      db__P__url: jdbc:postgresql://db:5432/dspace
+      db__P__username: dspace
+      db__P__password: ${DB_PASSWORD:?missing in .env}
+      solr__P__server: http://solr:8983/solr
+      proxies__P__trusted__P__ipranges: 172.28.50
+      handle__P__prefix: AKSP
+      mail__P__server__P__disabled: "true"
+      LOGGING_CONFIG: /dspace/config/log4j2-container.xml
+    ports: ["127.0.0.1:8080:8080"]
+    volumes: ["assetstore:/dspace/assetstore", "./structure:/structure"]
+    entrypoint:
+      - /bin/bash
+      - -c
+      - |
+        /dspace/bin/dspace database migrate
+        exec java $$JAVA_OPTS -jar /dspace/webapps/server-boot.jar
+  ui:
+    image: dspace/dspace-angular:dspace-10.1-dist
+    restart: unless-stopped
+    depends_on: [dspace]
+    environment:
+      DSPACE_UI_SSL: "false"
+      DSPACE_UI_HOST: 0.0.0.0
+      DSPACE_UI_PORT: "4000"
+      DSPACE_UI_NAMESPACE: /
+      DSPACE_UI_BASEURL: http://localhost:4000
+      DSPACE_REST_SSL: "false"
+      DSPACE_REST_HOST: localhost
+      DSPACE_REST_PORT: "8080"
+      DSPACE_REST_NAMESPACE: /server
+      DSPACE_REST_SSRBASEURL: http://dspace:8080/server
+    ports: ["127.0.0.1:4000:4000"]
+networks:
+  default:
+    ipam: {config: [{subnet: 172.28.50.0/24}]}
+volumes: {pgdata: {}, solr_data: {}, assetstore: {}}
