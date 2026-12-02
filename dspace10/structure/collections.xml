@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<import_structure>
+  <community>
+    <name>African Union</name>
+    <description>Organs, Commission and bodies of the African Union</description>
+    <community>
+      <name>Policy Organs</name>
+      <collection><name>The Assembly</name></collection>
+      <collection><name>The Executive Council</name></collection>
+    </community>
+    <community>
+      <name>African Union Commission</name>
+      <collection><name>Bureau of the Chairperson</name></collection>
+      <collection><name>Office of the Secretary to the Commission</name></collection>
+      <collection><name>Political Affairs, Peace and Security (PAPS)</name></collection>
+      <collection><name>Conference Management and Publications (DCPM)</name></collection>
+      <collection><name>Information and Communication (DIC)</name></collection>
+      <collection><name>Agriculture, Rural Development, Blue Economy and Sustainable Environment (ARBE)</name></collection>
+      <collection><name>Economic Development, Trade, Tourism, Industry and Minerals (ETTIM)</name></collection>
+      <collection><name>Education, Science, Technology and Innovation (ESTI)</name></collection>
+      <collection><name>Health, Humanitarian Affairs and Social Development (HHS)</name></collection>
+      <collection><name>Infrastructure and Energy</name></collection>
+      <collection><name>Women, Gender and Youth</name></collection>
+      <collection><name>Administration and Human Resources Management</name></collection>
+      <collection><name>Office of the Legal Counsel</name></collection>
+      <collection><name>Office of Strategic Planning and Delivery</name></collection>
+      <collection><name>Civil Society and Diaspora</name></collection>
+      <collection><name>Medical Services</name></collection>
+      <collection><name>AU Representational Offices</name></collection>
+    </community>
+    <community>
+      <name>Judicial, Legal and Parliamentary Bodies</name>
+      <collection><name>African Court on Human and Peoples' Rights</name></collection>
+      <collection><name>Advisory Board on Corruption</name></collection>
+      <collection><name>African Committee of Experts on the Rights and Welfare of the Child (ACERWC)</name></collection>
+      <collection><name>Pan-African Parliament (PAP)</name></collection>
+    </community>
+    <community>
+      <name>Agencies and Specialized Bodies</name>
+      <collection><name>AUDA-NEPAD</name></collection>
+      <collection><name>African Peer Review Mechanism (APRM)</name></collection>
+      <collection><name>Inter-African Bureau for Animal Resources (AU-IBAR)</name></collection>
+      <collection><name>Economic, Social and Cultural Council (ECOSOCC)</name></collection>
+      <collection><name>African Capacity Building Foundation (ACBF)</name></collection>
+      <collection><name>African Centre for the Study and Research on Terrorism (ACSRT)</name></collection>
+      <collection><name>African Union Foundation</name></collection>
+    </community>
+  </community>
+  <community>
+    <name>Regional Economic Communities</name>
+    <description>Publications of the RECs</description>
+    <collection><name>Arab Maghreb Union (AMU)</name></collection>
+    <collection><name>Common Market for Eastern and Southern Africa (COMESA)</name></collection>
+    <collection><name>East African Community (EAC)</name></collection>
+    <collection><name>Economic Community of West African States (ECOWAS)</name></collection>
+    <collection><name>Intergovernmental Authority on Development (IGAD)</name></collection>
+    <collection><name>Southern African Development Community (SADC)</name></collection>
+  </community>
+  <community>
+    <name>Partner Knowledge</name>
+    <description>Africa-related knowledge from partner institutions, one collection per source</description>
+    <community>
+      <name>UN and Financial Institutions</name>
+      <collection><name>World Bank</name></collection>
+      <collection><name>African Development Bank (AfDB)</name></collection>
+    </community>
+    <community>
+      <name>Research Institutes</name>
+      <collection><name>Nordic Africa Institute (NAI)</name></collection>
+      <collection><name>South African Institute of International Affairs (SAIIA)</name></collection>
+      <collection><name>African Centre for the Constructive Resolution of Disputes (ACCORD)</name></collection>
+      <collection><name>European Centre for Development Policy Management (ECDPM)</name></collection>
+      <collection><name>African Studies Centre Leiden</name></collection>
+      <collection><name>Association for the Development of Education in Africa (ADEA)</name></collection>
+      <collection><name>University of South Africa (UNISA)</name></collection>
+      <collection><name>Theses</name></collection>
+    </community>
+  </community>
+</import_structure>
