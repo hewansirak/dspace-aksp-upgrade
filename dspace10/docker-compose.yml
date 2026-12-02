@@ -50,7 +50,15 @@ services:
       mail__P__server__P__disabled: "true"
       LOGGING_CONFIG: /dspace/config/log4j2-container.xml
     ports: ["127.0.0.1:8080:8080"]
-    volumes: ["assetstore:/dspace/assetstore", "./structure:/structure"]
+    volumes:
+      - assetstore:/dspace/assetstore
+      - ./structure:/structure
+      - ../migration/saf:/saf
+      - ./config/local.cfg:/dspace/config/local.cfg:ro
+      - ./config/submission-forms.xml:/dspace/config/submission-forms.xml:ro
+      - ./config/discovery.xml:/dspace/config/spring/api/discovery.xml:ro
+      - ./config/aksp-types.xml:/dspace/config/registries/aksp-types.xml:ro
+      - ./config/aksp-subjects.xml:/dspace/config/controlled-vocabularies/aksp-subjects.xml:ro
     entrypoint:
       - /bin/bash
       - -c
