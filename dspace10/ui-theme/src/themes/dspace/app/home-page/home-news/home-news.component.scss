@@ -1,0 +1,77 @@
+:host { display: block; }
+
+.au-hero {
+  background: var(--au-cream);
+  padding: 4rem 1.5rem 4.5rem;
+  text-align: center;
+
+  h1 { color: #000; font-size: 2.25rem; margin-bottom: .5rem; }
+}
+
+.au-hero__eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: .75rem;
+  margin: 0 0 .75rem;
+  color: var(--au-red);
+  font-size: .875rem;
+  font-weight: 700;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+
+  &::before, &::after { content: ''; width: 2.5rem; height: 2px; background: var(--au-gold); }
+}
+
+.au-hero__subtitle { font-size: 1.125rem; margin-bottom: 2rem; }
+
+.au-hero ::ng-deep ds-search-form {
+  display: block;
+  max-width: 720px;
+  margin: 0 auto;
+
+  .input-group {
+    margin: 0 !important;
+    border: 1px solid #d7d7d3;
+    border-radius: 6px;
+    box-shadow: 0 6px 24px rgba(0, 0, 0, .25);
+    overflow: hidden;
+  }
+  input { border: 0; border-radius: 0; padding: 1rem 1.25rem; box-shadow: none; }
+  input::placeholder { color: #595959; font-style: italic; }
+  .search-button { border-radius: 0; padding: 0 1.75rem; }
+}
+
+.au-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 1.25rem;
+  max-width: 1100px;
+  margin: -2.5rem auto 2.5rem;
+  padding: 0 1.5rem;
+  position: relative;
+}
+
+.au-card {
+  background: #fff;
+  border-top: 4px solid var(--au-gold);
+  border-radius: 6px;
+  padding: 1.25rem 1rem;
+  text-align: center;
+  text-decoration: none;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, .08);
+  transition: transform .15s ease-in-out;
+
+  &:hover { transform: translateY(-3px); }
+  strong { display: block; color: var(--au-red); }
+  span { display: block; color: #000; font-size: .875rem; margin-top: .35rem; }
+}
+
+@media (max-width: 575px) {
+  .au-hero { padding: 2.5rem 1rem; h1 { font-size: 1.75rem; } }
+  .au-hero ::ng-deep ds-search-form {
+    input, .search-button { flex: 0 0 100%; width: 100%; margin: 0 !important; }
+    .search-button { padding: .9rem; }
+  }
+  .au-cards { margin-top: 1.5rem; }
+}
+@media (prefers-reduced-motion: reduce) { .au-card { transition: none; } }
