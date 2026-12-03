@@ -1,0 +1,35 @@
+:host {
+  #main-site-header { background-color: #fff; }
+
+  .au-top, .au-bar {
+    width: 100%;
+    max-width: var(--au-width);
+    margin: 0 auto;
+    padding: 0 1.25rem;
+  }
+
+  .au-top {
+    display: flex;
+    align-items: center;
+    min-height: var(--ds-header-height);
+  }
+
+  img#header-logo { height: var(--ds-header-logo-height); width: auto; }
+
+  #desktop-navbar { background-color: var(--au-red); }
+
+  #navbar-toggler {
+    background: var(--au-red);
+    color: #fff;
+    border: 0;
+    border-radius: 4px;
+    margin-left: .5rem;
+    padding: .5rem .75rem;
+    font-size: .875rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: .03em;
+
+    &:hover { background: var(--au-red-dark); }
+  }
+}

@@ -1,0 +1,27 @@
+<header id="main-site-header">
+  <div class="au-top" id="main-site-header-container">
+    <a class="au-logo" routerLink="/home" [attr.aria-label]="'home.title' | translate" tabindex="0">
+      <img id="header-logo" src="assets/dspace/images/au-logo-full.png" [attr.alt]="'menu.header.image.logo' | translate"/>
+    </a>
+    <div id="header-right" class="d-flex flex-row flex-nowrap align-items-center gapx-1 ms-auto">
+      <ds-search-navbar></ds-search-navbar>
+      <div role="toolbar" class="d-flex flex-row flex-nowrap align-items-center gapx-1">
+        <ds-lang-switch></ds-lang-switch>
+        <ds-context-help-toggle></ds-context-help-toggle>
+        <ds-impersonate-navbar></ds-impersonate-navbar>
+        <ds-auth-nav-menu></ds-auth-nav-menu>
+      </div>
+      @if ((isMobile$ | async)) {
+        <button id="navbar-toggler" type="button" (click)="toggleNavbar()"
+          [attr.aria-label]="'nav.toggle' | translate" aria-controls="collapsible-mobile-navbar" [attr.aria-expanded]="(isNavBarCollapsed$ | async) !== true">
+          <span class="fas fa-bars" aria-hidden="true"></span> Menu
+        </button>
+      }
+    </div>
+  </div>
+  @if ((isMobile$ | async) !== true) {
+    <nav class="navbar navbar-expand p-0" id="desktop-navbar" [attr.aria-label]="'nav.main.description' | translate">
+      <div class="au-bar"><ds-navbar></ds-navbar></div>
+    </nav>
+  }
+</header>
