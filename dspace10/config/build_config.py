@@ -117,6 +117,7 @@ W('local.cfg', '''# AKSP settings. Secrets and addresses come from docker-compos
 webui.browse.index.4 = subject:metadata:dc.subject:text
 webui.browse.index.5 = country:metadata:dc.coverage.spatial:text
 webui.browse.index.6 = doctype:metadata:dc.type:text
+webui.browse.vocabularies.disabled = srsc
 vocabulary.plugin.aksp-subjects.hierarchy.store = false
 vocabulary.plugin.aksp-subjects.hierarchy.suggest = true
 
@@ -128,6 +129,14 @@ authentication-password.domain.valid = @africanunion.org, @africa-union.org
 
 # Everything is public, so there is no "request a copy"
 request.item.type =
+
+# Covers large enough for the homepage
+thumbnail.maxwidth = 400
+thumbnail.maxheight = 560
+thumbnail.blurring = false
+
+# No LDAP here, so the health check should not look for it
+management.health.ldap.enabled = false
 
 # Names shown to browsers and other systems
 websvc.opensearch.shortname = AKSP
