@@ -1,0 +1,55 @@
+@import '../../../styles/_global-styles.scss';
+
+body { background-color: var(--au-grey); }
+
+main h1, main h2, main h3, main h4, main .h1, main .h2, main .h3, main .h4 { color: var(--au-red); }
+
+a:focus-visible, button:focus-visible, input:focus-visible, [tabindex]:focus-visible {
+  outline: 3px solid var(--au-gold) !important;
+  outline-offset: 1px;
+}
+
+// Header, breadcrumbs, page and footer share the same edges
+.container { max-width: var(--au-width) !important; }
+
+// Every page except the homepage sits on one white sheet, like the catalogue
+#main-content .container:not(.container .container) {
+  background: #fff;
+  border-top: 4px solid var(--au-gold);
+  border-radius: 6px;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, .08);
+  padding: 1.5rem;
+}
+@media (max-width: 575px) {
+  #main-content .container:not(.container .container) { padding: 1rem; }
+}
+
+.breadcrumb { margin-bottom: 0; }
+
+// On phones the search page has two sheets: the second continues the first
+#main-content .container + ds-page-with-sidebar > .container { border-top: 0 !important; border-radius: 0 !important; }
+
+.login-logo { width: auto !important; }
+
+// Filters
+.facet-filter, .setting-option, .advanced-search {
+  background-color: var(--au-grey);
+  border-left: 3px solid var(--au-gold);
+  border-radius: 4px;
+
+  &.p-3 {
+    padding-top: .5rem !important;
+    padding-bottom: .5rem !important;
+  }
+  h3, .h3, h4, .h4 { font-size: 1rem; }
+  .bg-secondary { background-color: var(--au-red) !important; }
+}
+
+// Search boxes
+ds-search-form .search-button { font-weight: 700; text-transform: uppercase; letter-spacing: .04em; }
+
+// Covers and cards
+.thumbnail img, .thumbnail .outer { border-radius: 4px; box-shadow: 0 4px 14px rgba(0, 0, 0, .12); }
+.card { border-top: 4px solid var(--au-gold); }
+.dropdown-menu { border-top: 3px solid var(--au-gold); }
+.item-list-title, .lead { font-weight: 700; }

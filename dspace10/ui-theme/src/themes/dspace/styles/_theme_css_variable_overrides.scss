@@ -1,0 +1,20 @@
+:root {
+  --au-red: #952038;
+  --au-red-dark: #6b1526;
+  --au-gold: #c0a265;
+  --au-cream: #f2ece0;
+  --au-grey: #f4f4f2;
+  --au-width: 1140px;
+
+  --ds-header-logo-height: 44px;
+  --ds-header-height: 68px;
+  --ds-header-navbar-border-bottom-height: 4px;
+  --ds-header-icon-color: var(--au-red);
+  --ds-expandable-navbar-border-top-color: #fff;
+  --ds-expandable-navbar-border-top-height: 0;
+  --ds-expandable-navbar-padding-top: 0;
+  --ds-breadcrumb-bg: transparent;
+  --ds-item-page-img-field-default-inline-height: 24px;
+  --ds-item-page-img-field-ror-inline-height: var(--ds-item-page-img-field-default-inline-height);
+  --ds-thumbnail-max-width: 175px;
+}

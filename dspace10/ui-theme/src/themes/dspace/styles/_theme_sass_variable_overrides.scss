@@ -1,0 +1,34 @@
+// AU brand: same colours and font as the AU Library catalogue (Koha)
+$font-family-sans-serif: Arial, 'Helvetica Neue', Helvetica, sans-serif;
+
+$primary:   #952038;  // AU red
+$secondary: #495057;
+$success:   #5cbf2a;  // AU green; DSpace darkens it by itself for buttons
+$info:      #6b1526;  // dark red
+$warning:   #c0a265;  // AU gold
+$danger:    #b3261e;
+$light:     #f4f4f2;
+$dark:      #6b1526;
+$theme-custom-semantic-colors: ();
+
+$min-contrast-ratio: 4.5 !default;
+$body-color: #000;
+$headings-font-weight: 700;
+$headings-line-height: 1.25;
+$line-height-base: 1.55;
+$link-color: #952038;
+$link-decoration: none;
+$link-hover-color: #6b1526;
+$link-hover-decoration: underline;
+$table-accent-bg: #f4f4f2;
+$table-hover-bg: #f2ece0;
+$navbar-dark-color: #fff;
+
+$ds-home-news-link-color: #952038;
+$ds-header-navbar-border-bottom-color: #c0a265;
+$ds-breadcrumb-link-color: #952038 !default;
+$ds-breadcrumb-link-active-color: #000 !default;
+$ds-admin-sidebar-bg: #6b1526;
+$ds-admin-sidebar-active-bg: #521020;
+$ds-slider-color: #c0a265;
+$ds-slider-handle-color: #952038;
