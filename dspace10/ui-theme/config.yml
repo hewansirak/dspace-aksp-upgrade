@@ -1,0 +1,14 @@
+# Interface settings. A restart of the ui service is enough after a change.
+# English only for now: add more languages here when the texts are translated.
+languages:
+  - code: en
+    label: English
+    active: true
+homePage:
+  recentSubmissions:
+    pageSize: 10
+    sortField: dc.date.accessioned
+# DSpace's sample legal texts stay hidden until the AU provides its own.
+info:
+  enableEndUserAgreement: false
+  enablePrivacyStatement: false
