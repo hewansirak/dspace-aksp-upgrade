@@ -6,7 +6,7 @@ from datetime import date as D
 from mapping import get, plain
 
 STORE = 'D:/AKSP/work/home/dspace/6.2/assetstore'
-CONF = {'AKSP/3', 'AKSP/4', 'AKSP/7', 'AKSP/9'}
+CONF = {'aksp/3', 'aksp/4', 'aksp/7', 'aksp/9'}
 hn = lambda r: int(r['handle'].split('/')[1])
 
 

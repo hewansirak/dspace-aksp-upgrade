@@ -49,13 +49,13 @@ if __name__ == '__main__':
             seen.add(t); pick.append(r); n -= 1
     hn = lambda r: int(r['handle'].split('/')[1])
     L = lambda r, l: get(r, 'dc.language.iso') == [l]
-    for l in ('en', 'fr', 'ar', 'pt'): take(3, lambda r: r['cols'][0] == 'AKSP/9' and L(r, l) and hn(r) > 89000)
-    take(8, lambda r: r['cols'][0] == 'AKSP/8')
-    take(5, lambda r: r['cols'][0] == 'AKSP/10' and r['files'])
-    take(1, lambda r: r['cols'][0] == 'AKSP/10' and L(r, 'fr'))
-    take(1, lambda r: r['cols'][0] == 'AKSP/10' and L(r, 'ar'))
-    for c in (3, 4, 6, 7, 7, 11, 12, 13, 14, 16, 17, 19, 22, 24, 27, 29, 30, 33, 38, 46, 49): take(1, lambda r: r['cols'][0] == f'AKSP/{c}' and r['files'])
-    take(50 - len(pick), lambda r: r['cols'][0] == 'AKSP/55')
+    for l in ('en', 'fr', 'ar', 'pt'): take(3, lambda r: r['cols'][0] == 'aksp/9' and L(r, l) and hn(r) > 89000)
+    take(8, lambda r: r['cols'][0] == 'aksp/8')
+    take(5, lambda r: r['cols'][0] == 'aksp/10' and r['files'])
+    take(1, lambda r: r['cols'][0] == 'aksp/10' and L(r, 'fr'))
+    take(1, lambda r: r['cols'][0] == 'aksp/10' and L(r, 'ar'))
+    for c in (3, 4, 6, 7, 7, 11, 12, 13, 14, 16, 17, 19, 22, 24, 27, 29, 30, 33, 38, 46, 49): take(1, lambda r: r['cols'][0] == f'aksp/{c}' and r['files'])
+    take(50 - len(pick), lambda r: r['cols'][0] == 'aksp/55')
     while len(pick) < 50: take(1, lambda r: bool(r['files']))
     out = 'saf/sample50'
     if os.path.exists(out): shutil.rmtree(out)

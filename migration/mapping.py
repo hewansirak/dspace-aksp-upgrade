@@ -35,7 +35,7 @@ COLL = [(r'^Conference and Pub', 9), (r'\(PAPS\)', 8), (r'\(DIC\)', 10), (r'^Bur
 
 def coll(name):
     for p, n in COLL:
-        if re.search(p, name): return f'AKSP/{n}'
+        if re.search(p, name): return f'aksp/{n}'
     raise KeyError(name)
 
 
@@ -270,12 +270,12 @@ def subjects(title, keys, typ, collection):
     for txt, w in [(NOISE.sub(' ', re.sub(INTERNAL, ' ', plain(title)) if typ in ('Decision', 'Resolution', 'Conference document') else plain(title)), 3)] + [(NOISE.sub(' ', k), 2) for k in ks]:
         for s, p in PAT:
             if p.search(txt): out[s] += w
-    if collection == 'AKSP/8': out['Peace and security'] += 3
-    if collection == 'AKSP/55': out['Health'] += 1   # these theses come from Ethiopian public health schools
-    if collection == 'AKSP/31' and typ != 'Thesis': out['Livestock and animal health'] += 2
-    if typ in ('Decision', 'Declaration', 'Resolution', 'Recommendation') and collection in ('AKSP/3', 'AKSP/4', 'AKSP/7', 'AKSP/9'):
+    if collection == 'aksp/8': out['Peace and security'] += 3
+    if collection == 'aksp/55': out['Health'] += 1   # these theses come from Ethiopian public health schools
+    if collection == 'aksp/31' and typ != 'Thesis': out['Livestock and animal health'] += 2
+    if typ in ('Decision', 'Declaration', 'Resolution', 'Recommendation') and collection in ('aksp/3', 'aksp/4', 'aksp/7', 'aksp/9'):
         out['AU decisions and declarations'] += 5
-    if typ == 'Agreement or treaty' and collection in ('AKSP/8', 'AKSP/9', 'AKSP/18'): out['AU treaties and legal instruments'] += 2
+    if typ == 'Agreement or treaty' and collection in ('aksp/8', 'aksp/9', 'aksp/18'): out['AU treaties and legal instruments'] += 2
     return [s for s, _ in out.most_common(6)] or ['African Union']
 
 
@@ -325,12 +325,12 @@ def convert(r, today):
     typ = dtype(md['dc.type'], nums[0] if nums else '', title)
     add('dc.type', typ)
     for t in md['dc.type']: add('aksp.type.original', t)
-    if own == 'AKSP/31' and typ == 'Thesis': own = 'AKSP/55'   # university theses were filed under AU-IBAR
+    if own == 'aksp/31' and typ == 'Thesis': own = 'aksp/55'   # university theses were filed under AU-IBAR
     ls = langs(md['dc.language.iso'], title)
     for l in ls: add('dc.language.iso', l); add('dc.language', LANGS[l])
     keys = md['dc.subject'] + md['dc.subject.other'] + md['dcterms.subject'] + md['dc.subject.ddc']
     cs, regs = places(title, keys, md['dc.coverage.spatial'] + md['dc.coverage'], typ in ('Thesis', 'Article', 'Book'))
-    subj = subjects(title + ' ' + ' '.join(md['dc.title.alternative'] if own != 'AKSP/9' else []), keys, typ, own)
+    subj = subjects(title + ' ' + ' '.join(md['dc.title.alternative'] if own != 'aksp/9' else []), keys, typ, own)
     for c in cs: add('dc.coverage.spatial', c)
     for c in regs: add('aksp.region', c)
     for s in subj: add('dc.subject', s)
@@ -354,11 +354,11 @@ def share_between_languages(recs):
     en = {}  # the first Arabic batch (below AKB/80000) has document numbers off by one, so it is skipped
     key = lambda r: re.sub(r'\W', '', get(r, 'aksp.document.number')[0]).lower() if get(r, 'aksp.document.number') else None
     for r in recs:
-        if key(r) and get(r, 'dc.language.iso')[:1] == ['en'] and r['cols'][0] in ('AKSP/3', 'AKSP/4', 'AKSP/7', 'AKSP/9'): en.setdefault(key(r), r)
+        if key(r) and get(r, 'dc.language.iso')[:1] == ['en'] and r['cols'][0] in ('aksp/3', 'aksp/4', 'aksp/7', 'aksp/9'): en.setdefault(key(r), r)
     n = 0
     for r in recs:
         l = get(r, 'dc.language.iso')
-        if key(r) in en and l and 'en' not in l and not (l == ['ar'] and int(r['handle'].split('/')[1]) < 80000) and r['cols'][0] in ('AKSP/3', 'AKSP/4', 'AKSP/7', 'AKSP/9'):
+        if key(r) in en and l and 'en' not in l and not (l == ['ar'] and int(r['handle'].split('/')[1]) < 80000) and r['cols'][0] in ('aksp/3', 'aksp/4', 'aksp/7', 'aksp/9'):
             e = en[key(r)]
             f = ('dc.subject', 'dc.coverage.spatial', 'aksp.region')
             r['md'] = [x for x in r['md'] if x[0] not in f] + [x for x in e['md'] if x[0] in f]
