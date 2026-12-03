@@ -10,7 +10,8 @@ run() {
   echo "== $(date '+%F %T') end"
 }
 [ "$1" = now ] && { run; exit; }
+# Looks at the clock every minute: a plain long sleep stops counting while the PC sleeps. A missed night is made up on waking.
 while true; do
-  t=$(date -d 'today 01:00' +%s); n=$(date +%s); [ "$t" -le "$n" ] && t=$(date -d 'tomorrow 01:00' +%s)
-  sleep $((t - n)); run
+  if [ "$(date +%H)" -ge 1 ] && [ "$(cat /tmp/last-night 2> /dev/null)" != "$(date +%F)" ]; then run; date +%F > /tmp/last-night; fi
+  sleep 60
 done

@@ -11,7 +11,8 @@ run() {
   ls -d /backup/20??-??-??_???? | sort | head -n -7 | while read -r old; do rm -rf "${old:?}"; done
 }
 [ "$1" = now ] && { run; exit; }
+# Looks at the clock every minute: a plain long sleep stops counting while the PC sleeps. A missed night is made up on waking.
 while true; do
-  t=$(date -d 'today 03:00' +%s); n=$(date +%s); [ "$t" -le "$n" ] && t=$(date -d 'tomorrow 03:00' +%s)
-  sleep $((t - n)); run
+  if [ "$(date +%H)" -ge 3 ] && ! ls -d /backup/"$(date +%F)"_???? > /dev/null 2>&1; then run || sleep 3600; fi
+  sleep 60
 done
