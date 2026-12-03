@@ -46,7 +46,7 @@ services:
       db__P__password: ${DB_PASSWORD:?missing in .env}
       solr__P__server: http://solr:8983/solr
       proxies__P__trusted__P__ipranges: 172.28.50
-      handle__P__prefix: AKSP
+      handle__P__prefix: aksp
       mail__P__server__P__disabled: "true"
       LOGGING_CONFIG: /dspace/config/log4j2-container.xml
     ports: ["127.0.0.1:8080:8080"]
