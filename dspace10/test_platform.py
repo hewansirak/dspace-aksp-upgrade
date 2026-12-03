@@ -27,7 +27,7 @@ x = raw('http://127.0.0.1:8080/server/opensearch/search?query=africa&format=rss'
 api = Api()
 voc = api('GET', '/submission/vocabularies/aksp-subjects/entries?filter=peace&exact=false&size=20')
 T('subject list in the form', any(e['display'].lower().startswith('peace') for e in voc['_embedded']['entries']), voc['page']['totalElements'])
-col = next(c for c in api('GET', '/core/collections?size=200')['_embedded']['collections'] if c['handle'] == 'AKSP/16')
+col = next(c for c in api('GET', '/core/collections?size=200')['_embedded']['collections'] if c['handle'] == 'aksp/16')
 title = g('/discover/search/objects?dsoType=item&size=1&sort=dc.title,ASC')['_embedded']['searchResult']['_embedded']['objects'][0]['_embedded']['indexableObject']['metadata']['dc.title'][0]['value']
 w = api('POST', f"/submission/workspaceitems?owningCollection={col['uuid']}", b'')
 w = w['_embedded']['workspaceitems'][0] if '_embedded' in w and 'workspaceitems' in w['_embedded'] else w

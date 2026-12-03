@@ -189,7 +189,7 @@ try:
     T('create accounts', lambda: bool(p1 and p2))
     ng = api('POST', '/eperson/groups', {'name': tag, 'metadata': {}})['uuid']; groups.append(ng)
     T('create a group and add a member', lambda: (api('POST', f'/eperson/groups/{ng}/epersons', f'{A}/eperson/epersons/{p1}'.encode(), 'text/uri-list'), len(emb(api('GET', f'/eperson/groups/{ng}/epersons'), 'epersons')) == 1)[1])
-    real = next(c for c in emb(api('GET', '/core/collections?size=200'), 'collections') if c['handle'] == 'AKSP/16')['uuid']
+    real = next(c for c in emb(api('GET', '/core/collections?size=200'), 'collections') if c['handle'] == 'aksp/16')['uuid']
     nobody = login(f'{tag}b@example.org', pw)
 
     def refuse():
@@ -264,8 +264,8 @@ try:
     T('batch import of a ZIP', batch)
     T('batch export to a ZIP', lambda: (lambda r: (r[0] == 'COMPLETED' and any(x['name'].endswith('.zip') for x in pfiles(r[1])), r[0]))(script('export', [('-t', 'COLLECTION'), ('-i', c2), ('-n', '1')])))
     T('export search results', lambda: (lambda r: (r[0] == 'COMPLETED', r[0]))(script('metadata-export-search', [('-q', tag)])))
-    # One collection or record at a time fails for now: DSpace turns the handle into small letters (aksp/16) and cannot find it
-    T('curation task on everything', lambda: (lambda r: (r[0] == 'COMPLETED', r[0]))(script('curate', [('-t', 'requiredmetadata'), ('-i', 'all')])))
+    for name, h in (('one collection', 'aksp/16'), ('one record', api('GET', f'/core/items/{i1}')['handle']), ('everything', 'all')):
+        T('curation task on ' + name, lambda: (lambda r: (r[0] == 'COMPLETED', r[0]))(script('curate', [('-t', 'requiredmetadata'), ('-i', h)])))
     T('rebuild the search index', lambda: (lambda r: (r[0] == 'COMPLETED', r[0]))(script('index-discovery', [])))
     T('bulk access change', lambda: bool(api('GET', '/config/bulkaccessconditionoptions/default')['id']))
 
