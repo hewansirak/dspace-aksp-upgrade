@@ -3,19 +3,22 @@ import { Component } from '@angular/core';
 import { ThemedHomeNewsComponent } from '../../../../app/home-page/home-news/themed-home-news.component';
 import { HomePageComponent as BaseComponent } from '../../../../app/home-page/home-page.component';
 import { SuggestionsPopupComponent } from '../../../../app/notifications/suggestions/popup/suggestions-popup.component';
-import { CoversComponent } from './covers/covers.component';
+import { PartnersComponent } from './partners/partners.component';
+import { ThemesComponent } from './themes/themes.component';
 
 @Component({
   selector: 'ds-themed-home-page',
   template: `
     <ds-home-news></ds-home-news>
-    <ds-aksp-covers></ds-aksp-covers>
+    <ds-aksp-themes></ds-aksp-themes>
+    <ds-aksp-partners></ds-aksp-partners>
     <ds-suggestions-popup></ds-suggestions-popup>
   `,
   imports: [
-    CoversComponent,
+    PartnersComponent,
     SuggestionsPopupComponent,
     ThemedHomeNewsComponent,
+    ThemesComponent,
   ],
 })
 export class HomePageComponent extends BaseComponent {}

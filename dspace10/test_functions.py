@@ -102,7 +102,7 @@ before = api('GET', '/discover/search/objects?dsoType=item&size=1')['_embedded']
 try:
     print('--- Visitors')
     some = api('GET', '/discover/search/objects?dsoType=item&size=1&f.has_content_in_original_bundle=true,equals')['_embedded']['searchResult']['_embedded']['objects'][0]['_embedded']['indexableObject']
-    for name, path, word in (('homepage', '/home', 'Latest publications'), ('record page', '/items/' + some['uuid'], some['metadata']['dc.title'][0]['value'][:15]),
+    for name, path, word in (('homepage', '/home', 'Agenda 2063 aspiration'), ('record page', '/items/' + some['uuid'], some['metadata']['dc.title'][0]['value'][:15]),
                              ('full record page', f"/items/{some['uuid']}/full", 'dc.title'), ('collections page', '/community-list', ''),
                              ('browse by title', '/browse/title', ''), ('browse by subject list', '/browse/aksp-subjects', ''),
                              ('search page', '/search?query=peace', ''), ('About page', '/info/about', 'About AKSP'), ('feedback page', '/info/feedback', ''),
