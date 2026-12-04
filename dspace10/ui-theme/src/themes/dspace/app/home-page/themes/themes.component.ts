@@ -26,53 +26,65 @@ const ASPIRATIONS: string[][] = [
     'Development aid', 'Debt', 'African diaspora', 'Space and earth observation'],
 ];
 
+// Icon (Font Awesome, already part of DSpace) and square colour for each aspiration; white icons pass contrast on all
+const ICONS: string[][] = [
+  ['fa-chart-line', '#a8741a'],        // 1 prosperity: ochre
+  ['fa-handshake', '#2e7d32'],         // 2 integration: green
+  ['fa-scale-balanced', '#55636f'],    // 3 governance: slate
+  ['fa-dove', '#1d6fa5'],              // 4 peace and security: blue
+  ['fa-masks-theater', '#8e4a80'],     // 5 culture: plum
+  ['fa-people-group', '#b5533c'],      // 6 people, women and youth: terracotta
+  ['fa-earth-africa', '#3a3a3a'],      // 7 global partner: charcoal
+];
+
 @Component({
   selector: 'ds-aksp-themes',
   template: `
     <section class="au-themes" aria-labelledby="au-themes-head">
-      <div class="au-section-head">
-        <h2 id="au-themes-head">{{ 'aksp.themes.head' | translate }}</h2>
-        <p>{{ 'aksp.themes.intro' | translate }}</p>
-      </div>
-      <div class="au-themes__grid">
+      <h2 id="au-themes-head">{{ 'aksp.themes.head' | translate }}</h2>
+      <ul class="au-themes__row">
         @for (tile of tiles; track tile.n) {
-          <a class="au-theme" routerLink="/search" [queryParams]="{ query: tile.query }">
-            <span class="au-theme__n" aria-hidden="true">{{ tile.n }}</span>
-            <strong>{{ 'aksp.asp.' + tile.n | translate }}</strong>
-            <span>{{ 'aksp.asp.' + tile.n + '.text' | translate }}</span>
-          </a>
+          <li>
+            <a class="au-theme" routerLink="/search" [queryParams]="{ query: tile.query }"
+               [title]="('aksp.asp.' + tile.n + '.text') | translate">
+              <span class="au-theme__icon" [style.background]="tile.color" aria-hidden="true">
+                <i class="fas" [class]="'fas ' + tile.icon"></i>
+              </span>
+              <span class="au-theme__label">{{ 'aksp.asp.' + tile.n | translate }}</span>
+            </a>
+          </li>
         }
-      </div>
+      </ul>
     </section>
   `,
   styles: [`
-    :host { display: block; }
-    .au-themes { max-width: var(--au-width); margin: 0 auto 3rem; padding: 0 1.5rem; }
-    .au-section-head { border-bottom: 2px solid var(--au-gold); margin-bottom: 1.5rem; padding-bottom: .5rem; }
-    .au-section-head h2 { color: #000; font-size: 1.5rem; margin: 0 0 .25rem; }
-    .au-section-head p { color: #333; margin: 0; }
-    .au-themes__grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 1rem; }
-    .au-theme {
-      display: flex; flex-direction: column; gap: .3rem;
-      background: #fff; border: 1px solid #e2ddd7; border-left: 4px solid var(--au-green);
-      border-radius: 6px; padding: 1rem 1.1rem; color: #000; text-decoration: none;
-      transition: box-shadow .15s ease-in-out, transform .15s ease-in-out;
+    :host { display: block; background: #fff; }
+    .au-themes { max-width: var(--au-width); margin: 0 auto; padding: 2.75rem 1.5rem 3rem; text-align: center; }
+    h2 { color: #222; font-size: 2rem; font-weight: 400; margin: 0 0 1.75rem; }
+    .au-themes__row {
+      list-style: none; margin: 0; padding: 0;
+      display: grid; grid-template-columns: repeat(7, 1fr); gap: 1.25rem .75rem;
     }
-    .au-theme:hover, .au-theme:focus { box-shadow: 0 6px 18px rgba(0, 0, 0, .1); transform: translateY(-2px); text-decoration: none; color: #000; }
-    .au-theme__n {
-      display: inline-flex; align-items: center; justify-content: center;
-      width: 2rem; height: 2rem; border-radius: 50%;
-      background: var(--au-green-lt); color: var(--au-green); font-weight: 700;
+    .au-theme { display: flex; flex-direction: column; align-items: center; gap: .6rem; text-decoration: none; }
+    .au-theme__icon {
+      display: flex; align-items: center; justify-content: center;
+      width: 92px; height: 92px; color: #fff; font-size: 2.6rem;
+      transition: transform .15s ease-in-out, box-shadow .15s ease-in-out;
     }
-    .au-theme strong { font-size: 1.05rem; }
-    .au-theme span:last-child { color: #333; font-size: .9rem; }
-    @media (prefers-reduced-motion: reduce) { .au-theme { transition: none; } }
+    .au-theme__label { color: var(--au-green); font-size: 1.05rem; line-height: 1.35; }
+    .au-theme:hover .au-theme__icon, .au-theme:focus .au-theme__icon { transform: translateY(-3px); box-shadow: 0 6px 16px rgba(0, 0, 0, .18); }
+    .au-theme:hover .au-theme__label, .au-theme:focus .au-theme__label { text-decoration: underline; }
+    @media (max-width: 991px) { .au-themes__row { grid-template-columns: repeat(4, 1fr); } }
+    @media (max-width: 575px) { .au-themes__row { grid-template-columns: repeat(2, 1fr); } h2 { font-size: 1.6rem; } }
+    @media (prefers-reduced-motion: reduce) { .au-theme__icon { transition: none; } }
   `],
   imports: [RouterLink, TranslateModule],
 })
 export class ThemesComponent {
   tiles = ASPIRATIONS.map((subjects, i) => ({
     n: i + 1,
+    icon: ICONS[i][0],
+    color: ICONS[i][1],
     query: 'dc.subject:(' + subjects.map((s) => `"${s}"`).join(' OR ') + ')',
   }));
 }
