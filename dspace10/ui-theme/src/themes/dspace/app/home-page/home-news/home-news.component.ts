@@ -18,9 +18,9 @@ import { ThemedSearchFormComponent } from '../../../../../app/shared/search-form
 })
 export class HomeNewsComponent extends BaseComponent {
   cards = [
-    { title: 'AU Documents', text: 'Decisions, reports and publications', link: '/handle/aksp/1' },
     { title: 'Regional Communities', text: 'Knowledge from the RECs', link: '/handle/aksp/36' },
-    { title: 'Partner Knowledge', text: 'Research from partner institutions', link: '/handle/aksp/43' },
+    { title: 'Partner Knowledge', text: 'Think tanks, universities and partners', link: '/handle/aksp/43' },
+    { title: 'African Union', text: 'Selected AU publications', link: '/handle/aksp/1' },
     { title: 'Countries', text: 'Browse by country', link: '/browse/country' },
   ];
 }

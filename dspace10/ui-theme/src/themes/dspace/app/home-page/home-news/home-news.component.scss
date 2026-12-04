@@ -13,7 +13,7 @@
   align-items: center;
   gap: .75rem;
   margin: 0 0 .75rem;
-  color: var(--au-red);
+  color: var(--au-gold-dark);
   font-size: .875rem;
   font-weight: 700;
   letter-spacing: .14em;
@@ -62,7 +62,7 @@
   transition: transform .15s ease-in-out;
 
   &:hover { transform: translateY(-3px); }
-  strong { display: block; color: var(--au-red); }
+  strong { display: block; color: var(--au-gold-dark); }
   span { display: block; color: #000; font-size: .875rem; margin-top: .35rem; }
 }
 
