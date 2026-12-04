@@ -2,7 +2,7 @@
 
 body { background-color: var(--au-grey); }
 
-main h1, main h2, main h3, main h4, main .h1, main .h2, main .h3, main .h4 { color: var(--au-red); }
+main h1, main h2, main h3, main h4, main .h1, main .h2, main .h3, main .h4 { color: var(--au-gold-dark); }
 
 a:focus-visible, button:focus-visible, input:focus-visible, [tabindex]:focus-visible {
   outline: 3px solid var(--au-gold) !important;
@@ -42,7 +42,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, [tabindex]:focus-vis
     padding-bottom: .5rem !important;
   }
   h3, .h3, h4, .h4 { font-size: 1rem; }
-  .bg-secondary { background-color: var(--au-red) !important; }
+  .bg-secondary { background-color: var(--au-gold-dark) !important; }
 }
 
 // Search boxes

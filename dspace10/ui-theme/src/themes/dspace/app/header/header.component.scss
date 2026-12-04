@@ -16,10 +16,10 @@
 
   img#header-logo { height: var(--ds-header-logo-height); width: auto; }
 
-  #desktop-navbar { background-color: var(--au-red); }
+  #desktop-navbar { background-color: var(--au-gold); }
 
   #navbar-toggler {
-    background: var(--au-red);
+    background: var(--au-gold-dark);
     color: #fff;
     border: 0;
     border-radius: 4px;
@@ -30,6 +30,6 @@
     text-transform: uppercase;
     letter-spacing: .03em;
 
-    &:hover { background: var(--au-red-dark); }
+    &:hover { background: var(--au-gold-deep); }
   }
 }
