@@ -65,3 +65,38 @@ ds-metadata-field-wrapper a, ds-item-page-uri-field a, ds-file-section a {
 }
 .btn-outline-primary { color: #000; border-color: var(--au-gold); }
 .btn-outline-primary:hover, .btn-outline-primary:focus { color: #000; background-color: var(--au-gold); border-color: var(--au-gold); }
+
+// Arabic (right to left). DSpace's Bootstrap is built left to right, so its "start/end" helpers
+// (ms-*, me-*, ps-*, pe-*, float-*, text-start/end) point the wrong way in Arabic. Swap them.
+$au-rtl-space: (0: 0, 1: .25rem, 2: .5rem, 3: 1rem, 4: 1.5rem, 5: 3rem, auto: auto);
+$au-rtl-bp: ('': 0, '-sm': 576px, '-md': 768px, '-lg': 992px, '-xl': 1200px, '-xxl': 1400px);
+@each $bp, $min in $au-rtl-bp {
+  @media (min-width: $min) {
+    [dir='rtl'] {
+      @each $k, $v in $au-rtl-space {
+        .ms#{$bp}-#{$k} { margin-right: $v !important; margin-left: 0 !important; }
+        .me#{$bp}-#{$k} { margin-left: $v !important; margin-right: 0 !important; }
+        @if $k != auto {
+          .ps#{$bp}-#{$k} { padding-right: $v !important; padding-left: 0 !important; }
+          .pe#{$bp}-#{$k} { padding-left: $v !important; padding-right: 0 !important; }
+        }
+      }
+      .float#{$bp}-start { float: right !important; }
+      .float#{$bp}-end { float: left !important; }
+      .text#{$bp}-start { text-align: right !important; }
+      .text#{$bp}-end { text-align: left !important; }
+    }
+  }
+}
+[dir='rtl'] {
+  // Search filters: the +/- sign goes to the far end of the bar
+  .filter-toggle { text-align: left !important; }
+  // English titles and abstracts keep their own word order (full stops, brackets) inside Arabic pages
+  .item-list-title, ds-truncatable-part, ds-metadata-values, .break-facet, .breadcrumb-item,
+  ds-item-page-title-field, .dont-break-out { unicode-bidi: plaintext; }
+  // Breadcrumb separator on the correct side
+  .breadcrumb-item + .breadcrumb-item { padding-right: var(--bs-breadcrumb-item-padding-x, .5rem); padding-left: 0; }
+  .breadcrumb-item + .breadcrumb-item::before { float: right; padding-left: var(--bs-breadcrumb-item-padding-x, .5rem); padding-right: 0; }
+  // Dropdowns open from the right edge
+  .dropdown-menu { text-align: right; }
+}
