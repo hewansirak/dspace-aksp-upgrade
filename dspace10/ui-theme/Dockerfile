@@ -5,7 +5,7 @@ WORKDIR /app
 RUN git clone -q --depth 1 --branch dspace-10.1 https://github.com/DSpace/dspace-angular.git . && npm ci
 ENV NODE_OPTIONS="--max_old_space_size=6144"
 COPY src /app/src
-COPY patch.js /app/
+COPY patch.js texts.js /app/
 RUN node patch.js && npm run build:prod
 
 FROM docker.io/node:22-alpine

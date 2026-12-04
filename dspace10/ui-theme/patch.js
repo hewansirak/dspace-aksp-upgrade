@@ -23,33 +23,19 @@ edit('src/app/info/info-routes.ts', [
     data: { title: 'info.about.title', breadcrumbKey: 'info.about' },
   },`],
 ]);
-// Texts
-const f = 'src/assets/i18n/en.json5';
-let t = fs.readFileSync(f, 'utf8');
-const texts = {
-  'repository.title': 'AKSP',
-  'repository.title.prefix': 'AKSP :: ',
-  'menu.section.browse_global': 'Browse',
-  'menu.section.browse_global_communities_and_collections': 'Collections',
-  'info.about.title': 'About',
-  'info.about.breadcrumbs': 'About',
-  'menu.header.image.logo': 'African Union',
-  'search.form.scope.all': 'All of AKSP',
-  'nav.browse.header': 'All of AKSP',
-  'home.top-level-communities.head': 'Collections',
-  'browse.comcol.by.aksp-subjects': 'By Subject List',
-  'browse.metadata.aksp-subjects': 'Subject List',
-  'browse.metadata.aksp-subjects.breadcrumbs': 'Browse by Subject List',
-  'browse.metadata.aksp-subjects.tree.description': 'Select a subject to add as search filter',
-  'menu.section.browse_global_by_aksp-subjects': 'By Subject List',
-  'vocabulary-treeview.tree.description.aksp-subjects': 'AKSP Subjects',
-};
-for (const [k, v] of Object.entries(texts)) {
-  const line = new RegExp(`^  "${k.replace(/\./g, '\\.')}": .*$`, 'm');
-  const now = `  ${JSON.stringify(k)}: ${JSON.stringify(v)},`;
-  t = line.test(t) ? t.replace(line, now) : t.replace('{', `{\n${now}`);
+// Texts: AKSP's own words in each language offered (see texts.js and config.yml)
+const languages = require('./texts.js');
+const files = { en: 'en', fr: 'fr', pt: 'pt-PT', es: 'es', ar: 'ar' };
+for (const [lang, texts] of Object.entries(languages)) {
+  const f = `src/assets/i18n/${files[lang]}.json5`;
+  let t = fs.readFileSync(f, 'utf8');
+  for (const [k, v] of Object.entries(texts)) {
+    const line = new RegExp(`^  "${k.replace(/\./g, '\.')}": .*$`, 'm');
+    const now = `  ${JSON.stringify(k)}: ${JSON.stringify(v)},`;
+    t = line.test(t) ? t.replace(line, now) : t.replace('{', `{\n${now}`);
+  }
+  // "DSpace" in the texts visitors and staff see
+  t = t.replace(/^(  "(?:login|mydspace|nav|info\.feedback|register-page|error-page)[^"]*": )(".*")/gm,
+    (m, k, v) => k + v.replace(/MyDSpace/g, 'My AKSP').replace(/DSpace/g, 'AKSP'));
+  fs.writeFileSync(f, t);
 }
-// "DSpace" in the texts visitors and staff see
-t = t.replace(/^(  "(?:login|mydspace|nav|info\.feedback|register-page|error-page)[^"]*": )(".*")/gm,
-  (m, k, v) => k + v.replace(/MyDSpace/g, 'My AKSP').replace(/DSpace/g, 'AKSP'));
-fs.writeFileSync(f, t);

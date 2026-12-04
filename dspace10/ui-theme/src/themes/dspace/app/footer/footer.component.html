@@ -1,24 +1,24 @@
 <footer class="au-footer">
   <div class="au-footer__brand">
-    <img src="assets/dspace/images/au-logo-white.png" alt="African Union">
-    <p>An Integrated, Prosperous and Peaceful Africa</p>
+    <img src="assets/dspace/images/au-logo-white.png" [alt]="'aksp.footer.au' | translate">
+    <p>{{ 'aksp.footer.motto' | translate }}</p>
   </div>
   <div class="au-footer__columns">
     <div>
-      <strong>Knowledge Management Unit</strong>
-      <p>The Knowledge Management Unit of the African Union Commission selects, organises and shares knowledge on Africa from the RECs, think tanks, universities and partners, connecting AU staff, Member States and researchers with the evidence behind AU work.</p>
+      <strong>{{ 'aksp.footer.km' | translate }}</strong>
+      <p>{{ 'aksp.footer.km.text' | translate }}</p>
     </div>
     <div>
-      <strong>Contact</strong>
-      <p>AUC Headquarters, Addis Ababa, Ethiopia<br>
+      <strong>{{ 'aksp.footer.contact' | translate }}</strong>
+      <p>{{ 'aksp.footer.address' | translate }}<br>
         <a href="mailto:km@africanunion.org">km&#64;africanunion.org</a><br>
-        Monday to Friday, 08:00-17:00</p>
+        {{ 'aksp.footer.hours' | translate }}</p>
     </div>
     <div>
-      <strong>Quick Links</strong>
-      <p><a routerLink="/search">Search</a><br>
-        <a routerLink="/community-list">Collections</a><br>
-        <a routerLink="/info/about">About AKSP</a><br>
+      <strong>{{ 'aksp.footer.links' | translate }}</strong>
+      <p><a routerLink="/search">{{ 'aksp.footer.search' | translate }}</a><br>
+        <a routerLink="/community-list">{{ 'aksp.footer.collections' | translate }}</a><br>
+        <a routerLink="/info/about">{{ 'aksp.footer.about' | translate }}</a><br>
         <a routerLink="/info/accessibility">{{ 'footer.link.accessibility' | translate }}</a>
         @if (showPrivacyPolicy) { <br><a routerLink="/info/privacy">{{ 'footer.link.privacy-policy' | translate }}</a> }
         @if (showEndUserAgreement) { <br><a routerLink="/info/end-user-agreement">{{ 'footer.link.end-user-agreement' | translate }}</a> }
@@ -27,9 +27,9 @@
       </p>
     </div>
     <div>
-      <strong>African Union</strong>
-      <p><a href="https://au.int/" target="_blank" rel="noopener">Visit au.int →</a></p>
+      <strong>{{ 'aksp.footer.au' | translate }}</strong>
+      <p><a href="https://au.int/" target="_blank" rel="noopener">{{ 'aksp.footer.au.visit' | translate }}</a></p>
     </div>
   </div>
-  <p class="au-footer__copyright">© {{ dateObj | date:'y' }} African Union Commission. All rights reserved. Built on <a href="https://www.dspace.org/">DSpace</a>.</p>
+  <p class="au-footer__copyright">© {{ dateObj | date:'y' }} {{ 'aksp.footer.rights' | translate }} <a href="https://www.dspace.org/">DSpace</a>.</p>
 </footer>

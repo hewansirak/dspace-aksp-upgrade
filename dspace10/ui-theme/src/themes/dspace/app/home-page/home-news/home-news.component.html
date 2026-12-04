@@ -1,14 +1,14 @@
 <section class="au-hero mt-ncs">
-  <p class="au-hero__eyebrow">Knowledge Management</p>
-  <h1>African Union Knowledge Sharing Platform</h1>
-  <p class="au-hero__subtitle">Research and policy knowledge on Africa from Regional Economic Communities, think tanks, universities and partners, selected for the work of the African Union.</p>
-  <ds-search-form [inPlaceSearch]="false" searchPlaceholder="Search research, reports, policy briefs…"></ds-search-form>
+  <p class="au-hero__eyebrow">{{ 'aksp.home.eyebrow' | translate }}</p>
+  <h1>{{ 'aksp.home.title' | translate }}</h1>
+  <p class="au-hero__subtitle">{{ 'aksp.home.subtitle' | translate }}</p>
+  <ds-search-form [inPlaceSearch]="false" [searchPlaceholder]="'aksp.home.search' | translate"></ds-search-form>
 </section>
-<nav class="au-cards" aria-label="Main collections">
+<nav class="au-cards" [attr.aria-label]="'aksp.home.cards' | translate">
   @for (card of cards; track card.link) {
     <a class="au-card" [routerLink]="card.link">
-      <strong>{{ card.title }}</strong>
-      <span>{{ card.text }}</span>
+      <strong>{{ 'aksp.card.' + card.key | translate }}</strong>
+      <span>{{ 'aksp.card.' + card.key + '.text' | translate }}</span>
     </a>
   }
 </nav>

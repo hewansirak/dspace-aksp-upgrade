@@ -1,6 +1,7 @@
 import { AsyncPipe } from '@angular/common';
 import { Component } from '@angular/core';
 import { RouterLink } from '@angular/router';
+import { TranslateModule } from '@ngx-translate/core';
 
 import { RecentItemListComponent } from '../../../../../app/home-page/recent-item-list/recent-item-list.component';
 import { ThemedThumbnailComponent } from '../../../../../app/thumbnail/themed-thumbnail.component';
@@ -16,6 +17,7 @@ import { ThemedThumbnailComponent } from '../../../../../app/thumbnail/themed-th
     AsyncPipe,
     RouterLink,
     ThemedThumbnailComponent,
+    TranslateModule,
   ],
 })
 export class CoversComponent extends RecentItemListComponent {}

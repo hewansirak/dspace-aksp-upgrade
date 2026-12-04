@@ -2,8 +2,8 @@
   @if (items.length > 0) {
     <section class="au-strip">
       <div class="au-strip__head">
-        <h2>Latest publications</h2>
-        <a routerLink="/search" [queryParams]="{ 'spc.sf': 'dc.date.accessioned', 'spc.sd': 'DESC' }">All publications →</a>
+        <h2>{{ 'aksp.covers.latest' | translate }}</h2>
+        <a routerLink="/search" [queryParams]="{ 'spc.sf': 'dc.date.accessioned', 'spc.sd': 'DESC' }">{{ 'aksp.covers.all' | translate }}</a>
       </div>
       <div class="au-strip__row">
         @for (item of items; track item.uuid) {

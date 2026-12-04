@@ -1,5 +1,6 @@
 import { Component } from '@angular/core';
 import { RouterLink } from '@angular/router';
+import { TranslateModule } from '@ngx-translate/core';
 
 import { HomeNewsComponent as BaseComponent } from '../../../../../app/home-page/home-news/home-news.component';
 import { ThemedSearchFormComponent } from '../../../../../app/shared/search-form/themed-search-form.component';
@@ -14,13 +15,14 @@ import { ThemedSearchFormComponent } from '../../../../../app/shared/search-form
   imports: [
     RouterLink,
     ThemedSearchFormComponent,
+    TranslateModule,
   ],
 })
 export class HomeNewsComponent extends BaseComponent {
   cards = [
-    { title: 'Regional Communities', text: 'Knowledge from the RECs', link: '/handle/aksp/36' },
-    { title: 'Partner Knowledge', text: 'Think tanks, universities and partners', link: '/handle/aksp/43' },
-    { title: 'African Union', text: 'Selected AU publications', link: '/handle/aksp/1' },
-    { title: 'Countries', text: 'Browse by country', link: '/browse/country' },
+    { key: 'recs', link: '/handle/aksp/36' },
+    { key: 'partners', link: '/handle/aksp/43' },
+    { key: 'au', link: '/handle/aksp/1' },
+    { key: 'countries', link: '/browse/country' },
   ];
 }
