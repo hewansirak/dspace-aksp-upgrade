@@ -34,10 +34,20 @@ edit('src/app/info/info-routes.ts', [
     data: { title: 'info.about.title', breadcrumbKey: 'info.about' },
   },`],
 ]);
+// Arabic reads right to left: DSpace sets the page language but not its direction
+{
+  const f = 'src/app/core/locale/locale.service.ts';
+  const a = 'this.document.documentElement.lang = lang;';
+  const t = fs.readFileSync(f, 'utf8');
+  if (t.split(a).length !== 3) throw new Error(`${f}: expected 2 of: ${a}`);
+  fs.writeFileSync(f, t.split(a).join(`${a}\n      this.document.documentElement.dir = lang.startsWith('ar') ? 'rtl' : 'ltr';`));
+}
 // Texts: AKSP's own words in each language offered (see texts.js and config.yml)
 const languages = require('./texts.js');
+const dspaceGaps = require('./texts-dspace.js'); // DSpace's own texts it left in English
 const files = { en: 'en', fr: 'fr', pt: 'pt-PT', es: 'es', ar: 'ar' };
-for (const [lang, texts] of Object.entries(languages)) {
+for (const [lang, ours] of Object.entries(languages)) {
+  const texts = { ...(dspaceGaps[lang] || {}), ...ours };
   const f = `src/assets/i18n/${files[lang]}.json5`;
   let t = fs.readFileSync(f, 'utf8');
   for (const [k, v] of Object.entries(texts)) {
