@@ -120,6 +120,8 @@ module.exports = {
     'aksp.footer.au': 'Union africaine',
     'aksp.footer.au.visit': 'Visiter au.int →',
     'aksp.footer.rights': "Commission de l'Union africaine. Tous droits réservés. Construit avec",
+    // Same as the English notice: the privacy statement is hidden until the AU provides its own.
+    'cookies.consent.content-notice.description': 'Nous recueillons et traitons vos données personnelles aux fins suivantes : {purposes}',
   },
 
   pt: {
@@ -300,5 +302,7 @@ module.exports = {
     'aksp.footer.au': 'الاتحاد الأفريقي',
     'aksp.footer.au.visit': '← زيارة au.int',
     'aksp.footer.rights': 'مفوضية الاتحاد الأفريقي. جميع الحقوق محفوظة. مبني على',
+    // DSpace's Arabic text showed a stray <br/> and pointed to the hidden privacy statement.
+    'cookies.consent.content-notice.description': 'نقوم بجمع ومعالجة معلوماتك الشخصية للأغراض التالية: {purposes}',
   },
 };
