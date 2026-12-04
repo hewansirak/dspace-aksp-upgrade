@@ -2,7 +2,7 @@
 
 body { background-color: var(--au-grey); }
 
-main h1, main h2, main h3, main h4, main .h1, main .h2, main .h3, main .h4 { color: var(--au-gold-dark); }
+main h1, main h2, main h3, main h4, main .h1, main .h2, main .h3, main .h4 { color: #000; }
 
 a:focus-visible, button:focus-visible, input:focus-visible, [tabindex]:focus-visible {
   outline: 3px solid var(--au-gold) !important;
@@ -53,3 +53,15 @@ ds-search-form .search-button { font-weight: 700; text-transform: uppercase; let
 .card { border-top: 4px solid var(--au-gold); }
 .dropdown-menu { border-top: 3px solid var(--au-gold); }
 .item-list-title, .lead { font-weight: 700; }
+
+// Text stays black; gold is only for bars, borders and buttons.
+// Links inside a record get a thin gold underline so they still stand out from plain text.
+ds-metadata-field-wrapper a, ds-item-page-uri-field a, ds-file-section a {
+  text-decoration: underline;
+  text-decoration-color: var(--au-gold);
+  text-decoration-thickness: 2px;
+  text-underline-offset: .2em;
+  &:hover { color: var(--au-gold-dark); }
+}
+.btn-outline-primary { color: #000; border-color: var(--au-gold); }
+.btn-outline-primary:hover, .btn-outline-primary:focus { color: #000; background-color: var(--au-gold); border-color: var(--au-gold); }

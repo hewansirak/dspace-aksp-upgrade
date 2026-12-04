@@ -11,7 +11,7 @@
     text-transform: uppercase;
   }
 
-  .dropdown-menu .ds-menu-item { color: var(--au-gold-dark); padding: .5rem .75rem; }
+  .dropdown-menu .ds-menu-item { color: #000; padding: .5rem .75rem; }
   .dropdown-menu .ds-menu-item:hover { background: var(--au-grey); color: var(--au-gold-deep); }
 }
 
@@ -33,6 +33,6 @@
 }
 
 :host-context(#collapsible-mobile-navbar) ::ng-deep #main-site-navigation {
-  .ds-menu-item:not(.dropdown-menu .ds-menu-item), .toggle-menu-icon { color: var(--au-gold-dark); }
+  .ds-menu-item:not(.dropdown-menu .ds-menu-item), .toggle-menu-icon { color: #000; }
   .ds-menu-item-wrapper { border-bottom: 1px solid #e5e5e2; padding: .25rem 0; }
 }
