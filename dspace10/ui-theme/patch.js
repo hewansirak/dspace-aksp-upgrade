@@ -11,7 +11,18 @@ const edit = (f, pairs) => {
 edit('src/app/app.menus.ts', [
   ["import { buildMenuStructure }", "import { AboutMenuProvider, HomeMenuProvider } from './aksp/links.menu';\nimport { buildMenuStructure }"],
   ['[MenuID.PUBLIC]: [\n    CommunityListMenuProvider,\n    BrowseMenuProvider,\n    StatisticsMenuProvider,',
-    '[MenuID.PUBLIC]: [\n    HomeMenuProvider,\n    CommunityListMenuProvider,\n    BrowseMenuProvider,\n    AboutMenuProvider,\n    StatisticsMenuProvider,'],
+    '[MenuID.PUBLIC]: [\n    HomeMenuProvider,\n    CommunityListMenuProvider,\n    BrowseMenuProvider,\n    AboutMenuProvider,'],
+  // No Statistics page on AKSP
+  ["import { StatisticsMenuProvider } from './shared/menu/providers/statistics.menu';\n", ''],
+]);
+edit('src/app/app-routes.ts', [
+  [`        path: 'statistics',
+        loadChildren: () => import('./statistics-page/statistics-page-routes')
+          .then((m) => m.ROUTES),
+        canActivate: [endUserAgreementCurrentUserGuard],`,
+  `        path: 'statistics',
+        redirectTo: '/home',
+        pathMatch: 'prefix',`],
 ]);
 edit('src/app/info/info-routes.ts', [
   ["import { AccessibilitySettingsComponent }", "import { AboutComponent } from '../aksp/about.component';\nimport { AccessibilitySettingsComponent }"],
