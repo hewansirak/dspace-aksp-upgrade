@@ -53,6 +53,7 @@ services:
     ports: ["127.0.0.1:8080:8080"]
     volumes:
       - assetstore:/dspace/assetstore
+      - sitemaps:/dspace/sitemaps
       - ./structure:/structure
       - ../migration/saf:/saf
       - ./config/local.cfg:/dspace/config/local.cfg:ro
@@ -78,6 +79,7 @@ services:
       JAVA_OPTS: -Xmx1g
     volumes:
       - assetstore:/dspace/assetstore
+      - sitemaps:/dspace/sitemaps
       - ./config/local.cfg:/dspace/config/local.cfg:ro
       - ./config/item-submission.xml:/dspace/config/item-submission.xml:ro
       - ./config/submission-forms.xml:/dspace/config/submission-forms.xml:ro
@@ -134,4 +136,4 @@ services:
 networks:
   default:
     ipam: {config: [{subnet: 172.28.50.0/24}]}
-volumes: {pgdata: {}, solr_data: {}, assetstore: {}}
+volumes: {pgdata: {}, solr_data: {}, assetstore: {}, sitemaps: {}}

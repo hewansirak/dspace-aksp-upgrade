@@ -7,6 +7,7 @@ run() {
   $D index-discovery            # search index
   $D oai import                 # feed for other repositories
   $D cleanup                    # files of deleted records
+  $D generate-sitemaps          # sitemap for search engines (shared with the website container)
   echo "== $(date '+%F %T') end"
 }
 [ "$1" = now ] && { run; exit; }
