@@ -1,8 +1,21 @@
 # Interface settings. A restart of the ui service is enough after a change.
-# English only for now: add more languages here when the texts are translated.
+# The AU official languages DSpace has translations for (Kiswahili has none yet).
+# AKSP's own texts for each are in texts.js.
 languages:
   - code: en
     label: English
+    active: true
+  - code: fr
+    label: Français
+    active: true
+  - code: pt-PT
+    label: Português
+    active: true
+  - code: es
+    label: Español
+    active: true
+  - code: ar
+    label: العربية
     active: true
 homePage:
   recentSubmissions:
