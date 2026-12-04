@@ -50,3 +50,12 @@ for (const [lang, texts] of Object.entries(languages)) {
     (m, k, v) => k + v.replace(/MyDSpace/g, 'My AKSP').replace(/DSpace/g, 'AKSP'));
   fs.writeFileSync(f, t);
 }
+// robots.txt: keep AI training crawlers out (K-Hub63 meeting, 3 July 2026: AI bots restricted even on public content).
+// Search engines (Google, Bing) and OAI-PMH harvesting are not affected.
+fs.appendFileSync('src/robots.txt.ejs', `
+##########################
+# AI training crawlers: not allowed
+##########################
+${['GPTBot', 'ChatGPT-User', 'OAI-SearchBot', 'ClaudeBot', 'anthropic-ai', 'CCBot', 'Google-Extended',
+  'Applebot-Extended', 'Bytespider', 'PerplexityBot', 'Meta-ExternalAgent', 'Amazonbot', 'cohere-ai', 'Diffbot']
+  .map((bot) => `User-agent: ${bot}\nDisallow: /\n`).join('\n')}`);
