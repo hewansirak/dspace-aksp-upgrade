@@ -38,7 +38,7 @@ services:
       solr: {condition: service_started}
     environment: &dspace_env
       dspace__P__name: African Union Knowledge Sharing Platform
-      dspace__P__server__P__url: http://localhost:8080/server
+      dspace__P__server__P__url: http://localhost:4000/server
       dspace__P__server__P__ssr__P__url: http://dspace:8080/server
       dspace__P__ui__P__url: http://localhost:4000
       db__P__url: jdbc:postgresql://db:5432/dspace
@@ -49,6 +49,7 @@ services:
       handle__P__prefix: aksp
       mail__P__server__P__disabled: "true"
       LOGGING_CONFIG: /dspace/config/log4j2-container.xml
+    # Direct API access for scripts on this PC only; not for visitors
     ports: ["127.0.0.1:8080:8080"]
     volumes:
       - assetstore:/dspace/assetstore
@@ -114,15 +115,22 @@ services:
       DSPACE_UI_BASEURL: http://localhost:4000
       DSPACE_REST_SSL: "false"
       DSPACE_REST_HOST: localhost
-      DSPACE_REST_PORT: "8080"
+      DSPACE_REST_PORT: "4000"
       DSPACE_REST_NAMESPACE: /server
       DSPACE_REST_SSRBASEURL: http://dspace:8080/server
-    ports: ["127.0.0.1:4000:4000"]
     volumes:
       - ./config/ui-labels.js:/aksp/ui-labels.js:ro
       - ./ui-theme/config.yml:/app/config/config.prod.yml:ro
     entrypoint: ["/bin/sh", "-c", "node /aksp/ui-labels.js && exec pm2-runtime start dspace-ui.json"]
     command: []
+  # The only door visitors use: website and API, with security headers and a login limit
+  gateway:
+    image: nginx:1.27-alpine
+    restart: unless-stopped
+    depends_on: [ui, dspace]
+    ports: ["127.0.0.1:4000:80"]
+    volumes:
+      - ./gateway/nginx.conf:/etc/nginx/conf.d/default.conf:ro
 networks:
   default:
     ipam: {config: [{subnet: 172.28.50.0/24}]}

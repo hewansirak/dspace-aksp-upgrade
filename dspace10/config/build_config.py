@@ -135,6 +135,9 @@ usage-statistics.authorization.admin.usage = true
 usage-statistics.authorization.admin.search = true
 usage-statistics.authorization.admin.workflow = true
 
+# Behind the gateway: take the visitor's real address from it
+useProxies = true
+
 # Covers large enough for the homepage
 thumbnail.maxwidth = 400
 thumbnail.maxheight = 560
