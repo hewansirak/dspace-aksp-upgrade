@@ -34,6 +34,16 @@ edit('src/app/info/info-routes.ts', [
     data: { title: 'info.about.title', breadcrumbKey: 'info.about' },
   },`],
 ]);
+// Record page: records linked from partners show where the document is (source page, PDF, other languages)
+edit('src/app/item-page/simple/item-types/untyped-item/untyped-item.component.html', [
+  [`    <ds-item-page-uri-field [item]="object"
+      [fields]="['dc.identifier.uri']"`,
+  `    <ds-item-page-uri-field [item]="object" [fields]="['dc.source.uri']" [label]="'aksp.item.source'"></ds-item-page-uri-field>
+    <ds-item-page-uri-field [item]="object" [fields]="['dc.relation.uri']" [label]="'aksp.item.fulltext'"></ds-item-page-uri-field>
+    <ds-item-page-uri-field [item]="object" [fields]="['dc.relation.hasversion']" [label]="'aksp.item.versions'"></ds-item-page-uri-field>
+    <ds-item-page-uri-field [item]="object"
+      [fields]="['dc.identifier.uri']"`],
+]);
 // Arabic reads right to left: DSpace sets the page language but not its direction
 {
   const f = 'src/app/core/locale/locale.service.ts';

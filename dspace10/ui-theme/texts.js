@@ -76,6 +76,9 @@ module.exports = {
     "aksp.asp.7.text": "Africa's influence in the world",
     "aksp.partners.head": "Partners",
     "aksp.partners.intro": "Institutions whose research AKSP brings together.",
+    "aksp.item.source": "Source",
+    "aksp.item.fulltext": "Full text (PDF)",
+    "aksp.item.versions": "Other language versions",
   },
 
   fr: {
@@ -154,6 +157,9 @@ module.exports = {
     "aksp.asp.7.text": "L'influence de l'Afrique dans le monde",
     "aksp.partners.head": "Partenaires",
     "aksp.partners.intro": "Les institutions dont AKSP rassemble les recherches.",
+    "aksp.item.source": "Source",
+    "aksp.item.fulltext": "Texte intégral (PDF)",
+    "aksp.item.versions": "Autres versions linguistiques",
   },
 
   pt: {
@@ -230,6 +236,9 @@ module.exports = {
     "aksp.asp.7.text": "A influência de África no mundo",
     "aksp.partners.head": "Parceiros",
     "aksp.partners.intro": "Instituições cuja investigação o AKSP reúne.",
+    "aksp.item.source": "Fonte",
+    "aksp.item.fulltext": "Texto integral (PDF)",
+    "aksp.item.versions": "Outras versões linguísticas",
   },
 
   es: {
@@ -306,6 +315,9 @@ module.exports = {
     "aksp.asp.7.text": "La influencia de África en el mundo",
     "aksp.partners.head": "Socios",
     "aksp.partners.intro": "Instituciones cuya investigación reúne AKSP.",
+    "aksp.item.source": "Fuente",
+    "aksp.item.fulltext": "Texto completo (PDF)",
+    "aksp.item.versions": "Otras versiones lingüísticas",
   },
 
   ar: {
@@ -384,5 +396,8 @@ module.exports = {
     "aksp.asp.7.text": "نفوذ أفريقيا في العالم",
     "aksp.partners.head": "الشركاء",
     "aksp.partners.intro": "المؤسسات التي يجمع AKSP بحوثها.",
+    "aksp.item.source": "المصدر",
+    "aksp.item.fulltext": "النص الكامل (PDF)",
+    "aksp.item.versions": "نسخ بلغات أخرى",
   },
 };
