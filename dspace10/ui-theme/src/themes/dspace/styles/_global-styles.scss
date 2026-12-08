@@ -115,6 +115,21 @@ ds-item-search-result-list-element > .row, ds-item-list-element .row {
   &::before { content: '\f15c'; font-family: 'Font Awesome 6 Free'; font-weight: 900; font-size: 1.9rem; color: var(--au-green); opacity: .55; }
 }
 ds-item-page .thumbnail-placeholder::before, ds-themed-item-page .thumbnail-placeholder::before { font-size: 3.5rem; }
+// One icon per document type (Font Awesome 6 Free solid). Types not listed keep the page icon above.
+$aksp-type-icons: (
+  'Press release or statement': '\f0a1', 'Communiqué': '\f0a1', 'Speech or statement': '\f130', 'Declaration': '\f0a1',
+  'Book': '\f02d', 'Book chapter': '\f518',
+  'Article': '\f1ea', 'Journal or magazine': '\f1ea', 'Newsletter or bulletin': '\f1ea',
+  'Thesis': '\f19d',
+  'Working paper': '\f31c', 'Briefing note': '\f249', 'Concept note': '\f0eb',
+  'Decision': '\f0e3', 'Resolution': '\f0e3', 'Rules and procedures': '\f24e',
+  'Dataset': '\f080', 'Agreement or treaty': '\f2b5', 'Conference document': '\f0c0',
+  'Audio or video': '\f008', 'Image or map': '\f279', 'Policy or strategy': '\f14e',
+  'Presentation': '\f51b', 'Programme of work': '\f0ae', 'Annual report': '\f201',
+);
+@each $type, $icon in $aksp-type-icons {
+  ds-thumbnail[data-type="#{$type}"] .thumbnail-placeholder::before { content: $icon; }
+}
 ds-item-search-result-list-element ds-type-badge { display: none; }   // every result is an "Item": the badge says nothing
 ds-item-search-result-list-element .item-list-title { font-size: 1.12rem; line-height: 1.35; }
 ds-listable-object-component-loader + ds-listable-object-component-loader, .list-unstyled > li + li { margin-top: .25rem; }

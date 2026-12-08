@@ -56,6 +56,17 @@ edit('src/app/item-page/simple/item-types/untyped-item/untyped-item.component.ht
     <ds-item-page-uri-field [item]="object"
       [fields]="['dc.identifier.uri']"`],
 ]);
+// No cover: thumbnails carry the record's type so the stylesheet can show a matching icon
+for (const [f, v, n] of [
+  ['src/app/shared/object-list/search-result-list-element/item-search-result/item-types/item/item-search-result-list-element.component.html', 'dso', 2],
+  ['src/app/shared/object-grid/search-result-grid-element/item-search-result/item/item-search-result-grid-element.component.html', 'dso', 2],
+  ['src/app/item-page/simple/item-types/untyped-item/untyped-item.component.html', 'object', 1],
+]) {
+  const a = `<ds-thumbnail [thumbnail]="${v}?.thumbnail | async"`;
+  const t = fs.readFileSync(f, 'utf8');
+  if (t.split(a).length !== n + 1) throw new Error(`${f}: expected ${n} of: ${a}`);
+  fs.writeFileSync(f, t.split(a).join(`<ds-thumbnail [attr.data-type]="${v}?.firstMetadataValue('dc.type')" [thumbnail]="${v}?.thumbnail | async"`));
+}
 // Arabic reads right to left: DSpace sets the page language but not its direction
 {
   const f = 'src/app/core/locale/locale.service.ts';
