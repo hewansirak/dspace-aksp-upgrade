@@ -25,13 +25,25 @@ edit('src/app/app-routes.ts', [
         pathMatch: 'prefix',`],
 ]);
 edit('src/app/info/info-routes.ts', [
-  ["import { AccessibilitySettingsComponent }", "import { AboutComponent } from '../aksp/about.component';\nimport { AccessibilitySettingsComponent }"],
+  ["import { AccessibilitySettingsComponent }", "import { AboutComponent, ContributorsComponent, FaqComponent } from '../aksp/about.component';\nimport { AccessibilitySettingsComponent }"],
   ['export const ROUTES: Routes = [', `export const ROUTES: Routes = [
   {
     path: 'about',
     component: AboutComponent,
     resolve: { breadcrumb: i18nBreadcrumbResolver },
     data: { title: 'info.about.title', breadcrumbKey: 'info.about' },
+  },
+  {
+    path: 'contributors',
+    component: ContributorsComponent,
+    resolve: { breadcrumb: i18nBreadcrumbResolver },
+    data: { title: 'contrib.title', breadcrumbKey: 'contrib' },
+  },
+  {
+    path: 'faq',
+    component: FaqComponent,
+    resolve: { breadcrumb: i18nBreadcrumbResolver },
+    data: { title: 'faq.title', breadcrumbKey: 'faq' },
   },`],
 ]);
 // Record page: records linked from partners show where the document is (source page, PDF, other languages)
@@ -55,9 +67,10 @@ edit('src/app/item-page/simple/item-types/untyped-item/untyped-item.component.ht
 // Texts: AKSP's own words in each language offered (see texts.js and config.yml)
 const languages = require('./texts.js');
 const dspaceGaps = require('./texts-dspace.js'); // DSpace's own texts it left in English
+const pages = require('./texts-pages.js');    // About, Contributors and FAQ pages
 const files = { en: 'en', fr: 'fr', pt: 'pt-PT', es: 'es', ar: 'ar' };
 for (const [lang, ours] of Object.entries(languages)) {
-  const texts = { ...(dspaceGaps[lang] || {}), ...ours };
+  const texts = { ...(dspaceGaps[lang] || {}), ...ours, ...(pages[lang] || {}) };
   const f = `src/assets/i18n/${files[lang]}.json5`;
   let t = fs.readFileSync(f, 'utf8');
   for (const [k, v] of Object.entries(texts)) {
