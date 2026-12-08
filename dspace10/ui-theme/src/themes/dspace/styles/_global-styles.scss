@@ -107,7 +107,14 @@ ds-item-search-result-list-element > .row, ds-item-list-element .row {
   > .col-3.col-md-2 { flex: 0 0 84px; max-width: 84px; }
   > .col-9 { flex: 1 1 0; max-width: none; }
 }
-.thumbnail-placeholder { font-size: .62rem; line-height: 1.25; padding: .25rem; color: #777; }
+// No cover: a calm document icon on light green instead of the words "No Thumbnail Available"
+.thumbnail-placeholder {
+  font-size: 0 !important; color: transparent !important; padding: 0 !important;
+  background: var(--au-green-lt) !important; border: 1px solid #dbe8dd !important; border-radius: 4px;
+  display: flex; align-items: center; justify-content: center;
+  &::before { content: '\f15c'; font-family: 'Font Awesome 6 Free'; font-weight: 900; font-size: 1.9rem; color: var(--au-green); opacity: .55; }
+}
+ds-item-page .thumbnail-placeholder::before, ds-themed-item-page .thumbnail-placeholder::before { font-size: 3.5rem; }
 ds-item-search-result-list-element ds-type-badge { display: none; }   // every result is an "Item": the badge says nothing
 ds-item-search-result-list-element .item-list-title { font-size: 1.12rem; line-height: 1.35; }
 ds-listable-object-component-loader + ds-listable-object-component-loader, .list-unstyled > li + li { margin-top: .25rem; }
