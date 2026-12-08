@@ -16,7 +16,7 @@
 
   img#header-logo { height: var(--ds-header-logo-height); width: auto; }
 
-  #desktop-navbar { background-color: var(--au-gold); }
+  #desktop-navbar { background-color: var(--au-gold); border-bottom: 3px solid var(--au-gold-dark); }   // sets the menu apart from the gold banner
 
   #navbar-toggler {
     background: var(--au-gold-dark);

@@ -1,7 +1,7 @@
 // Adds the names of our own filters and browse lists to the interface texts before it starts.
 const fs = require('fs');
-const filters = { country: 'Country', region: 'Region', doctype: 'Type', language: 'Language' };
-const browse = { country: 'Country', doctype: 'Type' };
+const filters = { country: 'Member State', region: 'Region', doctype: 'Type', language: 'Language' };
+const browse = { country: 'Member State', doctype: 'Type' };
 const add = {};
 for (const [k, v] of Object.entries(filters)) {
   add[`search.filters.filter.${k}.head`] = v;

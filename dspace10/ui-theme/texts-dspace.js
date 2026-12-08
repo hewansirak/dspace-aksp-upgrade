@@ -1,6 +1,6 @@
 // DSpace's own texts that visitors see but DSpace 10.1 has not translated (they show in English).
 // Drafts, like texts.js: for review by the AU translation service. patch.js merges this with texts.js.
-const country = { fr: 'Pays', pt: 'País', es: 'País', ar: 'البلد' };
+const country = { fr: 'État membre', pt: 'Estado-Membro', es: 'Estado miembro', ar: 'الدولة العضو' };   // AU member states
 const region = { fr: 'Région', pt: 'Região', es: 'Región', ar: 'المنطقة' };
 const type = { fr: 'Type', pt: 'Tipo', es: 'Tipo', ar: 'النوع' };
 const language = { fr: 'Langue', pt: 'Idioma', es: 'Idioma', ar: 'اللغة' };
@@ -8,9 +8,9 @@ const searchIn = { fr: 'Rechercher : ', pt: 'Pesquisar: ', es: 'Buscar: ', ar: '
 const by = { fr: 'Par ', pt: 'Por ', es: 'Por ', ar: 'حسب ' };
 const browseBy = { fr: 'Parcourir par ', pt: 'Navegar por ', es: 'Explorar por ', ar: 'تصفح حسب ' };
 
-const lc = (s, l) => (l === 'ar' ? s : s.toLowerCase());
+const lc = (s, l) => (l === 'ar' || Object.values(country).includes(s) ? s : s.toLowerCase());   // "État membre" keeps its capital
 
-// Search filters and browse lists for country, region, type and language
+// Search filters and browse lists for member state (country field), region, type and language
 const facets = (l) => {
   const t = {};
   for (const [key, word] of [['country', country], ['region', region], ['doctype', type], ['language', language]]) {
