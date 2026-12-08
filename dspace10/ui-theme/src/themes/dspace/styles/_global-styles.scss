@@ -100,3 +100,18 @@ $au-rtl-bp: ('': 0, '-sm': 576px, '-md': 768px, '-lg': 992px, '-xl': 1200px, '-x
   // Dropdowns open from the right edge
   .dropdown-menu { text-align: right; }
 }
+
+// Search and browse results: more room for the text, less for empty thumbnails
+@media (min-width: 1400px) { .container { max-width: 1320px; } }
+ds-item-search-result-list-element > .row, ds-item-list-element .row {
+  > .col-3.col-md-2 { flex: 0 0 84px; max-width: 84px; }
+  > .col-9 { flex: 1 1 0; max-width: none; }
+}
+.thumbnail-placeholder { font-size: .62rem; line-height: 1.25; padding: .25rem; color: #777; }
+ds-item-search-result-list-element ds-type-badge { display: none; }   // every result is an "Item": the badge says nothing
+ds-item-search-result-list-element .item-list-title { font-size: 1.12rem; line-height: 1.35; }
+ds-listable-object-component-loader + ds-listable-object-component-loader, .list-unstyled > li + li { margin-top: .25rem; }
+ds-search-results .list-unstyled > li, ds-viewable-collection .list-unstyled > li { padding: .9rem 0; border-bottom: 1px solid #ece8e2; }
+// Browse tabs on community and collection pages stay on one line and scroll sideways if needed
+ds-comcol-page-browse-by .nav { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: thin; }
+ds-comcol-page-browse-by .nav-link { white-space: nowrap; }
