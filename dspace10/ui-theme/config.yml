@@ -25,3 +25,16 @@ homePage:
 info:
   enableEndUserAgreement: false
   enablePrivacyStatement: false
+
+# Browser icons: the AU emblem. "?v=au" makes browsers drop the DSpace icon they saved before.
+themes:
+  - name: dspace
+    headTags:
+      - tagName: link
+        attributes: { rel: icon, href: assets/dspace/images/favicons/favicon.ico?v=au, sizes: any }
+      - tagName: link
+        attributes: { rel: icon, href: assets/dspace/images/favicons/favicon.svg?v=au, type: image/svg+xml }
+      - tagName: link
+        attributes: { rel: apple-touch-icon, href: assets/dspace/images/favicons/apple-touch-icon.png?v=au }
+      - tagName: link
+        attributes: { rel: manifest, href: assets/dspace/images/favicons/manifest.webmanifest?v=au }
