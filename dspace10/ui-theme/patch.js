@@ -67,6 +67,11 @@ for (const [f, v, n] of [
   if (t.split(a).length !== n + 1) throw new Error(`${f}: expected ${n} of: ${a}`);
   fs.writeFileSync(f, t.split(a).join(`<ds-thumbnail [attr.data-type]="${v}?.firstMetadataValue('dc.type')" [thumbnail]="${v}?.thumbnail | async"`));
 }
+// Language switch: show the current language by name, not only a globe, so readers find it
+edit('src/app/shared/lang-switch/lang-switch.component.html', [
+  ['<i class="fas fa-globe-asia fa-lg fa-fw"></i>',
+    '<i class="fas fa-language fa-fw" aria-hidden="true"></i><span class="aksp-lang-name">{{ currentLangLabel() }}</span>'],
+]);
 // Arabic reads right to left: DSpace sets the page language but not its direction
 {
   const f = 'src/app/core/locale/locale.service.ts';

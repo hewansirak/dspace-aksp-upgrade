@@ -137,3 +137,14 @@ ds-search-results .list-unstyled > li, ds-viewable-collection .list-unstyled > l
 // Browse tabs on community and collection pages stay on one line and scroll sideways if needed
 ds-comcol-page-browse-by .nav { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: thin; }
 ds-comcol-page-browse-by .nav-link { white-space: nowrap; }
+
+// Language switch: a clear button with the language name (all pages, desktop and mobile)
+ds-lang-switch .dropdown-toggle {
+  display: inline-flex !important; align-items: center; gap: .4rem;
+  padding: .3rem .85rem !important; border: 1.5px solid var(--au-gold-dark) !important; border-radius: 999px;
+  color: #000 !important; font-weight: 600; font-size: .9rem; text-decoration: none !important; background: #fff;
+  .fa-language { font-size: 1.15rem; color: var(--au-gold-dark); }
+  &:hover, &:focus { background: var(--au-cream); }
+}
+ds-lang-switch .dropdown-item { font-size: .95rem; padding: .45rem 1rem; }
+ds-lang-switch .dropdown-item.active { background: var(--au-gold); color: #000; font-weight: 600; }

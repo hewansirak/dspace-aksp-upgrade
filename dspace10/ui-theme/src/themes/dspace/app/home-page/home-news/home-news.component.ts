@@ -20,9 +20,9 @@ import { ThemedSearchFormComponent } from '../../../../../app/shared/search-form
 })
 export class HomeNewsComponent extends BaseComponent {
   cards = [
-    { key: 'recs', link: '/handle/aksp/36' },
-    { key: 'partners', link: '/handle/aksp/43' },
     { key: 'au', link: '/handle/aksp/1' },
     { key: 'countries', link: '/browse/country' },
+    { key: 'recs', link: '/handle/aksp/36' },
+    { key: 'partners', link: '/handle/aksp/43' },
   ];
 }

@@ -1,7 +1,7 @@
 .au-footer {
-  background-color: #0a3a12;  // AU dark green (K-Hub63 design system)
-  color: #fbf5ea;
-  border-top: 4px solid var(--au-gold);
+  background-color: #c0a265;  // AKSP gold
+  color: #000;
+  border-top: 4px solid var(--au-gold-dark);
   padding: 2.5rem 1.5rem 1.5rem;
   font-size: .875rem;
 
@@ -22,9 +22,9 @@
   flex-wrap: wrap;
   gap: 1rem 1.5rem;
   padding-bottom: 1.25rem;
-  border-bottom: 1px solid rgba(255, 255, 255, .25);
+  border-bottom: 1px solid rgba(0, 0, 0, .2);
 
-  img { height: 48px; width: auto; }
+  img { height: 60px; width: auto; background: #fff; padding: .4rem .75rem; border-radius: 6px; }
   p { max-width: 16rem; font-size: 1.125rem; font-weight: 700; line-height: 1.3; }
 }
 
@@ -33,10 +33,10 @@
   grid-template-columns: minmax(0, 1.5fr) minmax(0, 1.2fr) minmax(0, 1.2fr) minmax(0, .7fr);
   gap: 1.5rem 2rem;
 
-  strong { display: block; margin-bottom: .4rem; color: #f0d9a8; }
+  strong { display: block; margin-bottom: .4rem; color: #000; text-transform: uppercase; letter-spacing: .04em; font-size: .8rem; }
 }
 
-.au-footer__copyright { text-align: center; border-top: 1px solid rgba(255, 255, 255, .25); padding-top: 1rem; }
+.au-footer__copyright { text-align: center; border-top: 1px solid rgba(0, 0, 0, .2); padding-top: 1rem; }
 
 @media (max-width: 900px) { .au-footer__columns { grid-template-columns: 1fr 1fr; } }
 @media (max-width: 560px) { .au-footer__columns { grid-template-columns: 1fr; } }

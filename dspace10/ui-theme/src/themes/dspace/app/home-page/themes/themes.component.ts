@@ -3,7 +3,7 @@ import { RouterLink } from '@angular/router';
 import { TranslateModule } from '@ngx-translate/core';
 
 /**
- * The seven Agenda 2063 aspirations as tiles. Each tile searches the AKSP subjects that belong to it.
+ * Topics as tiles: the seven Agenda 2063 aspirations, then seven more. Each tile searches the AKSP subjects that belong to it.
  * Prototype: once records carry their own Agenda 2063 field, the tiles should filter on that field instead.
  */
 const ASPIRATIONS: string[][] = [
@@ -24,6 +24,14 @@ const ASPIRATIONS: string[][] = [
     'Skills and vocational training', 'Social protection'],
   ['Foreign policy and international relations', 'United Nations', 'International cooperation and partnerships',
     'Development aid', 'Debt', 'African diaspora', 'Space and earth observation'],
+  // More topics, after the seven aspirations
+  ['Trade', 'African Continental Free Trade Area (AfCFTA)', 'Investment', 'Tourism'],
+  ['Health'],
+  ['Education', 'Skills and vocational training'],
+  ['Agriculture and food security'],
+  ['Climate change', 'Environment', 'Water'],
+  ['Energy', 'Transport', 'Natural resources and mining', 'Urban development', 'Housing'],
+  ['Science, technology and innovation', 'Information and communication technology', 'Artificial intelligence', 'Space and earth observation'],
 ];
 
 // Icon (Font Awesome, already part of DSpace) and square colour for each aspiration; white icons pass contrast on all
@@ -35,6 +43,13 @@ const ICONS: string[][] = [
   ['fa-masks-theater', '#8e4a80'],     // 5 culture: plum
   ['fa-people-group', '#b5533c'],      // 6 people, women and youth: terracotta
   ['fa-earth-africa', '#3a3a3a'],      // 7 global partner: charcoal
+  ['fa-ship', '#0f6670'],              // 8 trade and investment: teal
+  ['fa-heart-pulse', '#a23b52'],       // 9 health: crimson
+  ['fa-graduation-cap', '#3d5a99'],    // 10 education: indigo
+  ['fa-wheat-awn', '#6b7520'],         // 11 agriculture: olive
+  ['fa-leaf', '#2f6f4a'],              // 12 climate and environment: forest
+  ['fa-bolt', '#8a5300'],              // 13 energy and infrastructure: amber
+  ['fa-microchip', '#5b4b8a'],         // 14 science and technology: violet
 ];
 
 @Component({

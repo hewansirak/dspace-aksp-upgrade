@@ -1,7 +1,7 @@
 :host { display: block; }
 
 .au-hero {
-  background: var(--au-green-lt);
+  background: #d0ae6e;   // AKSP main page colour
   padding: 4rem 1.5rem 4.5rem;
   text-align: center;
 
@@ -19,10 +19,10 @@
   letter-spacing: .14em;
   text-transform: uppercase;
 
-  &::before, &::after { content: ''; width: 2.5rem; height: 2px; background: var(--au-gold); }
+  &::before, &::after { content: ''; width: 2.5rem; height: 2px; background: #000; }
 }
 
-.au-hero__subtitle { font-size: 1.125rem; margin-bottom: 2rem; }
+.au-hero__subtitle { color: #000; font-size: 1.125rem; margin-bottom: 2rem; }
 
 .au-hero ::ng-deep ds-search-form {
   display: block;
@@ -38,7 +38,8 @@
   }
   input { border: 0; border-radius: 0; padding: 1rem 1.25rem; box-shadow: none; }
   input::placeholder { color: #595959; font-style: italic; }
-  .search-button { border-radius: 0; padding: 0 1.75rem; }
+  .search-button { border-radius: 0; padding: 0 1.75rem; background: #000; border-color: #000; color: #fff; }
+  .search-button:hover, .search-button:focus { background: var(--au-gold-deep); border-color: var(--au-gold-deep); color: #fff; }
 }
 
 .au-cards {
@@ -53,7 +54,7 @@
 
 .au-card {
   background: #fff;
-  border-top: 4px solid var(--au-gold);
+  border-top: 4px solid var(--au-gold-dark);
   border-radius: 6px;
   padding: 1.25rem 1rem;
   text-align: center;
