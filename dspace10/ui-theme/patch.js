@@ -23,9 +23,40 @@ edit('src/app/app-routes.ts', [
   `        path: 'statistics',
         redirectTo: '/home',
         pathMatch: 'prefix',`],
+  // "By Subject" opens the subject guide (themes that open to their subjects) instead of one long flat list
+  [`      {
+        path: 'browse',
+        loadChildren:`,
+  `      {
+        path: 'browse/subject',
+        redirectTo: '/info/subjects',
+        pathMatch: 'full',
+      },
+      {
+        path: 'browse',
+        loadChildren:`],
+]);
+// Alphabetical browse (member state, author, title, type): an A to Z bar above the "first few letters" box
+edit('src/app/shared/starts-with/text/starts-with-text.component.html', [
+  ['<form class="w-100" [formGroup]="formData" (ngSubmit)="submitForm(formData.value)">',
+    `<nav class="aksp-az" [attr.aria-label]="'aksp.az.label' | translate">
+  <button type="button" class="aksp-az__all" [class.active]="!getStartsWith()" [attr.aria-pressed]="!getStartsWith()"
+          (click)="startsWith = '-1'; setStartsWithParam()">{{ 'aksp.az.all' | translate }}</button>
+  @for (l of letters; track l) {
+    <button type="button" [class.active]="getStartsWith().toUpperCase() === l" [attr.aria-pressed]="getStartsWith().toUpperCase() === l"
+            (click)="startsWith = l; setStartsWithParam()">{{ l }}</button>
+  }
+  <button type="button" [class.active]="getStartsWith() === '0'" [attr.aria-pressed]="getStartsWith() === '0'"
+          (click)="startsWith = '0'; setStartsWithParam()">0-9</button>
+</nav>
+<form class="w-100" [formGroup]="formData" (ngSubmit)="submitForm(formData.value)">`],
+]);
+edit('src/app/shared/starts-with/text/starts-with-text.component.ts', [
+  ['export class StartsWithTextComponent extends StartsWithAbstractComponent {',
+    "export class StartsWithTextComponent extends StartsWithAbstractComponent {\n\n  letters = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('');"],
 ]);
 edit('src/app/info/info-routes.ts', [
-  ["import { AccessibilitySettingsComponent }", "import { AboutComponent, ContributorsComponent, FaqComponent } from '../aksp/about.component';\nimport { AccessibilitySettingsComponent }"],
+  ["import { AccessibilitySettingsComponent }", "import { AboutComponent, ContributorsComponent, FaqComponent } from '../aksp/about.component';\nimport { SubjectsComponent } from '../aksp/subjects.component';\nimport { AccessibilitySettingsComponent }"],
   ['export const ROUTES: Routes = [', `export const ROUTES: Routes = [
   {
     path: 'about',
@@ -44,6 +75,12 @@ edit('src/app/info/info-routes.ts', [
     component: FaqComponent,
     resolve: { breadcrumb: i18nBreadcrumbResolver },
     data: { title: 'faq.title', breadcrumbKey: 'faq' },
+  },
+  {
+    path: 'subjects',
+    component: SubjectsComponent,
+    resolve: { breadcrumb: i18nBreadcrumbResolver },
+    data: { title: 'aksp.subjects.title', breadcrumbKey: 'aksp.subjects' },
   },`],
 ]);
 // Record page: records linked from partners show where the document is (source page, PDF, other languages)

@@ -148,3 +148,31 @@ ds-lang-switch .dropdown-toggle {
 }
 ds-lang-switch .dropdown-item { font-size: .95rem; padding: .45rem 1rem; }
 ds-lang-switch .dropdown-item.active { background: var(--au-gold); color: #000; font-weight: 600; }
+
+// ---- Alphabetical browse (member state, author, title, type) --------------------------------------
+.aksp-az {
+  display: flex; flex-wrap: wrap; gap: .3rem; margin: .5rem 0 .9rem;
+  button {
+    min-width: 2.25rem; height: 2.25rem; padding: 0 .45rem; border: 1px solid #d9cfba; border-radius: 4px;
+    background: #fff; color: #000; font-weight: 700; font-size: .9rem; line-height: 1;
+    &:hover, &:focus { background: var(--au-cream); border-color: var(--au-gold-dark); }
+    &.active { background: var(--au-gold); border-color: var(--au-gold-dark); }
+  }
+  .aksp-az__all { padding: 0 .8rem; }
+}
+ds-starts-with-text .input-group { max-width: 460px; }
+ds-browse-by h1, ds-browse-by-metadata h1, ds-browse-by-title h1, ds-browse-by-date h1 {
+  font-size: 1.9rem; padding-bottom: .5rem; margin-bottom: .75rem; border-bottom: 2px solid var(--au-gold);
+}
+// Lists of names (member states, authors, types): compact columns instead of one tall list
+ds-browse-by-metadata ds-viewable-collection .list-unstyled {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 0 2rem;
+  > li { padding: .5rem 0 !important; margin: 0 !important; border-bottom: 1px solid #ece8e2; }
+}
+ds-browse-entry-list-element {
+  .lead { font-size: 1rem; font-weight: 400; color: #000; }
+  a.lead { text-decoration: none; &:hover, &:focus { color: var(--au-gold-dark); text-decoration: underline; } }
+  .d-flex { justify-content: space-between; align-items: baseline; }
+  span.pe-2:not(.badge) { display: none; }
+  .badge { background: var(--au-cream) !important; color: #000; font-weight: 600; border: 1px solid #d9cfba; }
+}

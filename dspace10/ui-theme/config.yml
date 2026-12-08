@@ -38,3 +38,7 @@ themes:
         attributes: { rel: apple-touch-icon, href: assets/dspace/images/favicons/apple-touch-icon.png?v=au }
       - tagName: link
         attributes: { rel: manifest, href: assets/dspace/images/favicons/manifest.webmanifest?v=au }
+
+# Browse pages: 40 per page (names show in columns)
+browseBy:
+  pageSize: 40
