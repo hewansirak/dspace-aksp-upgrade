@@ -5,7 +5,9 @@ from setup_roles import Api
 
 NEW = {  # parent community handle: collections
     'aksp/28': [('African Continental Free Trade Area (AfCFTA) Secretariat',
-                 'Agreement, protocols, regulations, studies, country reports and statements of the AfCFTA Secretariat, Accra.')],
+                 'Agreement, protocols, regulations, studies, country reports and statements of the AfCFTA Secretariat, Accra.'),
+                ('Pan-African Parliament (PAP)',
+                 'Resolutions, recommendations, communiqués, reports and publications of the Pan-African Parliament, Midrand.')],
     'aksp/47': [('University of Cape Town', 'Research from the University of Cape Town, linked from its OpenUCT repository.'),
                 ('African Economic Research Consortium (AERC)', 'Research papers of the African Economic Research Consortium, Nairobi.')],
 }

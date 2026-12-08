@@ -178,6 +178,7 @@ Cybersecurity: cyber
 Border issues: border|frontier[ea]
 Governance: governance|gouvernance|governacao|\\baprm\\b|peer review|unconstitutional change|political transition|constitutional order|transition process
 Democracy: democra
+Pan-African Parliament (PAP): pan-?african parliament|parlement panafricain|parlamento pan-?africano|البرلمان الافريقي
 Elections: election|electoral|eleicoes|aueom|polling|nebe officials|الانتخابات
 Constitutional law: constitution(?!al (change|order))
 Corruption: corruption|corrupcao|asset recovery|recouvrement des avoirs|recuperacao de activos|الفساد
