@@ -24,6 +24,20 @@ export class HomeMenuProvider extends AbstractMenuProvider {
 @Injectable()
 export class AboutMenuProvider extends AbstractMenuProvider {
   public getSections(): Observable<PartialMenuSection[]> {
-    return link('info.about.title', '/info/about');
+    return link('aksp.nav.about', '/info/about');
+  }
+}
+
+@Injectable()
+export class ContributorsMenuProvider extends AbstractMenuProvider {
+  public getSections(): Observable<PartialMenuSection[]> {
+    return link('aksp.nav.contrib', '/info/contributors');
+  }
+}
+
+@Injectable()
+export class FaqMenuProvider extends AbstractMenuProvider {
+  public getSections(): Observable<PartialMenuSection[]> {
+    return link('aksp.nav.faq', '/info/faq');
   }
 }

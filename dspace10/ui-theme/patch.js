@@ -9,9 +9,9 @@ const edit = (f, pairs) => {
   fs.writeFileSync(f, t);
 };
 edit('src/app/app.menus.ts', [
-  ["import { buildMenuStructure }", "import { AboutMenuProvider, HomeMenuProvider } from './aksp/links.menu';\nimport { buildMenuStructure }"],
+  ["import { buildMenuStructure }", "import { AboutMenuProvider, ContributorsMenuProvider, FaqMenuProvider, HomeMenuProvider } from './aksp/links.menu';\nimport { buildMenuStructure }"],
   ['[MenuID.PUBLIC]: [\n    CommunityListMenuProvider,\n    BrowseMenuProvider,\n    StatisticsMenuProvider,',
-    '[MenuID.PUBLIC]: [\n    HomeMenuProvider,\n    CommunityListMenuProvider,\n    BrowseMenuProvider,\n    AboutMenuProvider,'],
+    '[MenuID.PUBLIC]: [\n    HomeMenuProvider,\n    CommunityListMenuProvider,\n    BrowseMenuProvider,\n    AboutMenuProvider,\n    ContributorsMenuProvider,\n    FaqMenuProvider,'],
   // No Statistics page on AKSP
   ["import { StatisticsMenuProvider } from './shared/menu/providers/statistics.menu';\n", ''],
 ]);

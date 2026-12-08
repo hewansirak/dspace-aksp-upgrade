@@ -1,30 +1,18 @@
 import { Component } from '@angular/core';
-import {
-  RouterLink,
-  RouterLinkActive,
-} from '@angular/router';
+import { RouterLink } from '@angular/router';
 import { TranslateModule } from '@ngx-translate/core';
 
-/** Photo banner and the links between the About, Contributors and FAQ pages. */
+/** Photo banner shared by the About, Contributors and FAQ pages (they are in the main menu). */
 @Component({
   selector: 'ds-aksp-info-head',
   template: `
     <img class="au-info-banner" src="assets/dspace/images/aksp-reader.jpg" [alt]="'aksp.banner.alt' | translate">
-    <nav class="au-info-nav" [attr.aria-label]="'aksp.nav.about' | translate">
-      <a routerLink="/info/about" routerLinkActive="active">{{ 'aksp.nav.about' | translate }}</a>
-      <a routerLink="/info/contributors" routerLinkActive="active">{{ 'aksp.nav.contrib' | translate }}</a>
-      <a routerLink="/info/faq" routerLinkActive="active">{{ 'aksp.nav.faq' | translate }}</a>
-    </nav>
   `,
   styles: [`
     :host { display: block; margin-bottom: 1.75rem; }
     .au-info-banner { display: block; width: 100%; height: 190px; object-fit: cover; object-position: center 40%; border-radius: 6px; }
-    .au-info-nav { display: flex; flex-wrap: wrap; gap: .25rem 1.75rem; border-bottom: 1px solid #e2ddd7; margin-top: 1rem; }
-    .au-info-nav a { color: #222; text-decoration: none; padding: .5rem 0; border-bottom: 3px solid transparent; margin-bottom: -1px; font-weight: 600; }
-    .au-info-nav a:hover { border-bottom-color: #e2ddd7; }
-    .au-info-nav a.active { border-bottom-color: var(--au-gold); color: #000; }
   `],
-  imports: [RouterLink, RouterLinkActive, TranslateModule],
+  imports: [TranslateModule],
 })
 export class InfoHeadComponent {}
 
