@@ -62,5 +62,10 @@ export class PartnersComponent {
     { short: 'IGAD', name: 'Intergovernmental Authority on Development', url: 'https://igad.int/', logo: '' },
     { short: 'UNESCO', name: 'UN Educational, Scientific and Cultural Organization', url: 'https://www.unesco.org/', logo: '' },
     { short: 'FAO', name: 'Food and Agriculture Organization of the UN', url: 'https://www.fao.org/', logo: '' },
+    { short: 'AfCFTA', name: 'African Continental Free Trade Area Secretariat', url: 'https://au-afcfta.org/', logo: '' },
+    { short: 'AfDB', name: 'African Development Bank Group', url: 'https://www.afdb.org/', logo: '' },
+    { short: 'PAP', name: 'Pan-African Parliament', url: 'https://pap.au.int/', logo: '' },
+    { short: 'SAIIA', name: 'South African Institute of International Affairs', url: 'https://saiia.org.za/', logo: '' },
+    { short: 'APRM', name: 'African Peer Review Mechanism', url: 'https://www.aprm-au.org/', logo: '' },
   ];
 }
