@@ -1,8 +1,9 @@
 import { Component } from '@angular/core';
+import { RouterLink } from '@angular/router';
 import { TranslateModule } from '@ngx-translate/core';
 
 /**
- * Partner strip. Prototype: names stand in for logos until partnerships and logo permissions are agreed.
+ * Partner strip: each name opens that partner's records in AKSP (its collection). Names stand in for logos.
  * To use a logo, put the file in assets/dspace/images/partners/ and set "logo" below.
  */
 @Component({
@@ -16,7 +17,7 @@ import { TranslateModule } from '@ngx-translate/core';
       <ul class="au-partners__row">
         @for (p of partners; track p.short) {
           <li>
-            <a class="au-partner" [href]="p.url" target="_blank" rel="noopener" [title]="p.name">
+            <a class="au-partner" [routerLink]="p.link" [queryParams]="p.query" [title]="p.name">
               @if (p.logo) {
                 <img [src]="p.logo" [alt]="p.name">
               } @else {
@@ -50,22 +51,22 @@ import { TranslateModule } from '@ngx-translate/core';
     .au-partner span { font-size: .75rem; color: #444; line-height: 1.2; margin-top: .2rem; }
     .au-partner img { max-width: 100%; max-height: 60px; object-fit: contain; }
   `],
-  imports: [TranslateModule],
+  imports: [RouterLink, TranslateModule],
 })
 export class PartnersComponent {
   partners = [
-    { short: 'ISS', name: 'Institute for Security Studies', url: 'https://issafrica.org/', logo: '' },
-    { short: 'World Bank', name: 'The World Bank Group', url: 'https://www.worldbank.org/', logo: '' },
-    { short: 'NAI', name: 'Nordic Africa Institute', url: 'https://nai.uu.se/', logo: '' },
-    { short: 'UNISA', name: 'University of South Africa', url: 'https://www.unisa.ac.za/', logo: '' },
-    { short: 'ECOWAS', name: 'Economic Community of West African States', url: 'https://www.ecowas.int/', logo: '' },
-    { short: 'IGAD', name: 'Intergovernmental Authority on Development', url: 'https://igad.int/', logo: '' },
-    { short: 'UNESCO', name: 'UN Educational, Scientific and Cultural Organization', url: 'https://www.unesco.org/', logo: '' },
-    { short: 'FAO', name: 'Food and Agriculture Organization of the UN', url: 'https://www.fao.org/', logo: '' },
-    { short: 'AfCFTA', name: 'African Continental Free Trade Area Secretariat', url: 'https://au-afcfta.org/', logo: '' },
-    { short: 'AfDB', name: 'African Development Bank Group', url: 'https://www.afdb.org/', logo: '' },
-    { short: 'PAP', name: 'Pan-African Parliament', url: 'https://pap.au.int/', logo: '' },
-    { short: 'SAIIA', name: 'South African Institute of International Affairs', url: 'https://saiia.org.za/', logo: '' },
-    { short: 'APRM', name: 'African Peer Review Mechanism', url: 'https://www.aprm-au.org/', logo: '' },
+    { short: 'ISS', name: 'Institute for Security Studies', link: '/handle/aksp/2762', query: null, logo: '' },
+    { short: 'World Bank', name: 'The World Bank Group', link: '/handle/aksp/45', query: null, logo: '' },
+    { short: 'NAI', name: 'Nordic Africa Institute', link: '/handle/aksp/48', query: null, logo: '' },
+    { short: 'UNISA', name: 'University of South Africa', link: '/handle/aksp/54', query: null, logo: '' },
+    { short: 'ECOWAS', name: 'Economic Community of West African States', link: '/handle/aksp/40', query: null, logo: '' },
+    { short: 'IGAD', name: 'Intergovernmental Authority on Development', link: '/handle/aksp/41', query: null, logo: '' },
+    { short: 'UNESCO', name: 'UN Educational, Scientific and Cultural Organization', link: '/handle/aksp/2761', query: null, logo: '' },
+    { short: 'FAO', name: 'Food and Agriculture Organization of the UN', link: '/handle/aksp/2760', query: null, logo: '' },
+    { short: 'AfCFTA', name: 'African Continental Free Trade Area Secretariat', link: '/handle/aksp/2596', query: null, logo: '' },
+    { short: 'AfDB', name: 'African Development Bank Group', link: '/handle/aksp/46', query: null, logo: '' },
+    { short: 'PAP', name: 'Pan-African Parliament', link: '/handle/aksp/2734', query: null, logo: '' },
+    { short: 'SAIIA', name: 'South African Institute of International Affairs', link: '/handle/aksp/49', query: null, logo: '' },
+    { short: 'APRM', name: 'African Peer Review Mechanism', link: '/handle/aksp/30', query: null, logo: '' },
   ];
 }
