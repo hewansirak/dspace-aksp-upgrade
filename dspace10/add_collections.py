@@ -8,7 +8,11 @@ NEW = {  # parent community handle: collections
                  'Agreement, protocols, regulations, studies, country reports and statements of the AfCFTA Secretariat, Accra.'),
                 ('Pan-African Parliament (PAP)',
                  'Resolutions, recommendations, communiqués, reports and publications of the Pan-African Parliament, Midrand.')],
-    'aksp/47': [('University of Cape Town', 'Research from the University of Cape Town, linked from its OpenUCT repository.'),
+    'aksp/44': [('United Nations Economic Commission for Africa (ECA)', 'Research by the UN Economic Commission for Africa, Addis Ababa, linked from where it is published.'),
+                ('Food and Agriculture Organization of the United Nations (FAO)', 'FAO research on Africa: agriculture, food security, fisheries, forests and land, linked from where it is published.'),
+                ('UNESCO', 'UNESCO research on Africa: education, science, culture and communication, linked from where it is published.')],
+    'aksp/47': [
+                ('Institute for Security Studies (ISS)', 'Research by the Institute for Security Studies, Pretoria, on peace, security and governance in Africa, linked from issafrica.org (shared with ISS permission).'),('University of Cape Town', 'Research from the University of Cape Town, linked from its OpenUCT repository.'),
                 ('African Economic Research Consortium (AERC)', 'Research papers of the African Economic Research Consortium, Nairobi.')],
 }
 
