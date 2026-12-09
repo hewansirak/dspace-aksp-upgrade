@@ -1,19 +1,20 @@
 """ISS: turn the fetched pages into DSpace import packages (metadata and links only) in migration/saf/harvest-iss.
 Subjects and places are given automatically by build_sample.add() from ISS's topic tags, the title and the summary,
 using the fixed AKSP subject list. Run with run_iss.sh in Docker."""
-import csv, glob, html, json, os, re
+import csv, glob, html, json, os, re, sys
 import build_sample as bs
 import build_more as bm
 from build_sample import P, LEFT, add
 
 B = bs.B
 bs.RAW = RAW = B + 'work/harvest-iss/raw/'
-OUT = B + 'reports/harvest-iss/'
-bm.SAF = B + 'migration/saf/harvest-iss/'
+OUT = B + f'reports/harvest-iss{sys.argv[1] if sys.argv[1:] else ""}/'
+BATCH = sys.argv[1] if sys.argv[1:] else ''                       # '' = first batch, '2' = second
+bm.SAF = B + f'migration/saf/harvest-iss{BATCH}/'
 bs.COLLS['ISS'] = 2762
 MON = {m: i + 1 for i, m in enumerate('january february march april may june july august september october november december'.split())}
 MON.update({m: i + 1 for i, m in enumerate('janvier février mars avril mai juin juillet août septembre octobre novembre décembre'.split())})
-TYPE = {'policy-briefs': 'Briefing note', 'monographs': 'Book'}       # the regional and Africa reports: Report
+TYPE = {'policy-briefs': 'Briefing note', 'policy-brief': 'Briefing note', 'monographs': 'Book', 'iss-today': 'Article', 'papers': 'Working paper'}       # the regional and Africa reports: Report
 
 
 def page(f):
@@ -28,7 +29,7 @@ def page(f):
     authors = [html.unescape(a).strip() for a in re.findall(r'href="/author/[^"]+"[^>]*>\s*([^<]+?)\s*</a>', box)]
     topics = [html.unescape(t).strip() for t in re.findall(r'href="/topics/[^"]+"[^>]*>\s*([^<]+?)\s*</a>', s)]
     pdf = next(iter(re.findall(r'href="(https://issafrica\.s3\.amazonaws\.com/[^"]+\.pdf)"', s)), '')
-    series = url.split('/')[4]
+    series = url.split('/')[-2]
     num = re.search(r'(\d+)\.pdf$', pdf)
     add('ISS', url.rsplit('/', 1)[-1], title, authors, date, TYPE.get(series, 'Report'), series.replace('-', ' '), lang,
         'Institute for Security Studies', topics, meta('description'), url, pdf, num=num[1] if num else '', place='Pretoria', africa=True)
@@ -36,8 +37,8 @@ def page(f):
 
 if __name__ == '__main__':
     os.makedirs(OUT, exist_ok=True)
-    for f in sorted(glob.glob(RAW + 'iss-*.html')): page(f)
-    real = [x for x in json.load(open(B + 'work/harvest-r4/raw/aksp-items.txt', encoding='utf8')) if ['aksp.source.name', 'SAMPLE DATA'] not in x['md']]
+    for f in sorted(glob.glob(RAW + f'iss-{BATCH}[0-9][0-9][0-9].html')): page(f)
+    real = [x for x in json.load(open(RAW + 'aksp-items.txt', encoding='utf8')) if ['aksp.source.name', 'SAMPLE DATA'] not in x['md']]
     ref = [bs.oldcard(x['md'], x['handle'], 'AKSP record') for x in real]
     ref += [bs.oldcard(x['md'], x['handle'], 'old AU record') for x in map(json.loads, open(B + 'migration/au.jsonl', encoding='utf8'))]
     print('candidates', len(P['ISS']), flush=True)
