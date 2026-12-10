@@ -20,12 +20,17 @@ g = {}
 for r in csv.DictReader(open('D:/AKSP/metadata-test/subject-list.csv', encoding='utf-8-sig')):
     g.setdefault(r['group'], []).append(r['subject'])
 x = '<?xml version="1.0" encoding="UTF-8"?>\n<node id="aksp" label="AKSP Subjects">\n<isComposedBy>\n'
-n = 0
+# keep the ids already given (records and forms may hold them); a new subject gets the next free number
+ID = {}
+if os.path.exists(f'{H}/aksp-subjects.xml'):
+    for e in M.parse(f'{H}/aksp-subjects.xml').getElementsByTagName('node'):
+        if re.fullmatch(r's\d+', e.getAttribute('id')): ID[e.getAttribute('label')] = e.getAttribute('id')
+n = max([int(v[1:]) for v in ID.values()] or [0])
 for i, (k, v) in enumerate(g.items(), 1):
     x += f'<node id="g{i}" label={quoteattr(k)}>\n<isComposedBy>\n'
     for s in v:
-        n += 1
-        x += f'<node id="s{n}" label={quoteattr(s)}/>\n'
+        if s not in ID: n += 1; ID[s] = f's{n}'
+        x += f'<node id="{ID[s]}" label={quoteattr(s)}/>\n'
     x += '</isComposedBy>\n</node>\n'
 W('aksp-subjects.xml', x + '</isComposedBy>\n</node>\n')
 
