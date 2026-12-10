@@ -8,6 +8,7 @@ NEW = {  # parent community handle: collections
                  'Agreement, protocols, regulations, studies, country reports and statements of the AfCFTA Secretariat, Accra.'),
                 ('Pan-African Parliament (PAP)',
                  'Resolutions, recommendations, communiqués, reports and publications of the Pan-African Parliament, Midrand.')],
+    'aksp/1': [('AU Basic Documents', 'The founding and governing texts of the African Union: the Constitutive Act and its amendments, rules of procedure of the organs, statutes, financial rules and regulations, and staff regulations.')],
     'aksp/44': [('United Nations Economic Commission for Africa (ECA)', 'Research by the UN Economic Commission for Africa, Addis Ababa, linked from where it is published.'),
                 ('Food and Agriculture Organization of the United Nations (FAO)', 'FAO research on Africa: agriculture, food security, fisheries, forests and land, linked from where it is published.'),
                 ('UNESCO', 'UNESCO research on Africa: education, science, culture and communication, linked from where it is published.')],
