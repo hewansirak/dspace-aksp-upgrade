@@ -83,6 +83,10 @@ b = (b.replace('<vocabulary>srsc</vocabulary>', '<vocabulary closed="true">aksp-
      .replace('Subject Keywords', 'Subjects', 1)
      .replace('Enter appropriate subject keywords or phrases.', 'Choose from the AKSP subject list.', 1)
      .replace('</form>', extra + '</form>', 1))
+# where the document lives: the source page and the full text (PDF), shown as links on the record page
+links = (fld('dc', 'source', 'uri', 'Source URL', 'Web page where the document is published, starting with https://', '<input-type>onebox</input-type>')
+         + fld('dc', 'relation', 'uri', 'Full text URL (PDF)', 'Direct link to the PDF or full text, starting with https://', '<input-type>onebox</input-type>'))
+p1 = p1[::-1].replace('>mrof/<', (links + '</form>')[::-1], 1)[::-1]
 W('submission-forms.xml', a[:i] + p1 + '<form name="traditionalpagetwo">' + b)
 
 # 4. search filters

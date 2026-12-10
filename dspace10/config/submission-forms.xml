@@ -218,7 +218,9 @@
                     <required></required>
                 </field>
             </row>
-        </form>
+        <row><field><dc-schema>dc</dc-schema><dc-element>source</dc-element><dc-qualifier>uri</dc-qualifier><repeatable>true</repeatable><label>Source URL</label><input-type>onebox</input-type><hint>Web page where the document is published, starting with https://</hint><required></required></field></row>
+<row><field><dc-schema>dc</dc-schema><dc-element>relation</dc-element><dc-qualifier>uri</dc-qualifier><repeatable>true</repeatable><label>Full text URL (PDF)</label><input-type>onebox</input-type><hint>Direct link to the PDF or full text, starting with https://</hint><required></required></field></row>
+</form>
 
         <!-- Form which defines the second page/section of the "traditional" DSpace submission process,
              often used when depositing normal Items. -->
