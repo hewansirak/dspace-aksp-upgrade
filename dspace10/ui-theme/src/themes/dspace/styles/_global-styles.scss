@@ -176,3 +176,6 @@ ds-browse-entry-list-element {
   span.pe-2:not(.badge) { display: none; }
   .badge { background: var(--au-cream) !important; color: #000; font-weight: 600; border: 1px solid #d9cfba; }
 }
+
+/* Hide the "Permanent URI for this collection/community" line */
+.comcol-header ds-comcol-page-handle { display: none; }
