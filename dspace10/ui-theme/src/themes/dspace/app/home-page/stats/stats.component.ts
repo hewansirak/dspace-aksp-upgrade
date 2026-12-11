@@ -37,9 +37,10 @@ import { TranslateModule } from '@ngx-translate/core';
     }
   `,
   styles: [`
+    :host { display: block; background: #fff; border-top: 1px solid #e2ddd7; }
     .au-stats {
-      background: #fff; display: grid; grid-template-columns: repeat(4, 1fr); margin: 2.5rem 0 1rem;
-      border-top: 1px solid #e6ded0; border-bottom: 1px solid #e6ded0;
+      display: grid; grid-template-columns: repeat(4, 1fr);
+      max-width: var(--au-width); margin: 0 auto; padding: 1.25rem 1.5rem;
     }
     .au-stat {
       display: flex; flex-direction: column; align-items: center; padding: 1.6rem .5rem;
@@ -54,7 +55,7 @@ import { TranslateModule } from '@ngx-translate/core';
     .au-stat:hover strong, .au-stat:focus strong { color: #000; }
     .au-stat:hover, .au-stat:focus { text-decoration: none; background: #faf6ee; }
     @media (max-width: 767px) {
-      .au-stats { grid-template-columns: repeat(2, 1fr); }
+      .au-stats { grid-template-columns: repeat(2, 1fr); padding: .5rem 1rem; }
       .au-stat:nth-child(3) { border-inline-start: 0; }
       .au-stat:nth-child(n+3) { border-top: 1px solid #efe8db; }
       .au-stat strong { font-size: 1.8rem; }
