@@ -56,19 +56,20 @@ import { TranslateModule } from '@ngx-translate/core';
   imports: [RouterLink, TranslateModule],
 })
 export class PartnersComponent {
+  // In alphabetical order of the name shown (a leading "The" is ignored)
   partners = [
-    { short: 'ISS', name: 'Institute for Security Studies', link: '/handle/aksp/2762', query: null, logo: 'assets/dspace/images/partners/iss.svg' },
-    { short: 'World Bank', name: 'The World Bank Group', link: '/handle/aksp/45', query: null, logo: 'assets/dspace/images/partners/worldbank.svg' },
-    { short: 'NAI', name: 'Nordic Africa Institute', link: '/handle/aksp/48', query: null, logo: 'assets/dspace/images/partners/nai.svg' },
-    { short: 'UNISA', name: 'University of South Africa', link: '/handle/aksp/54', query: null, logo: 'assets/dspace/images/partners/unisa.jpg' },
-    { short: 'ECOWAS', name: 'Economic Community of West African States', link: '/handle/aksp/40', query: null, logo: 'assets/dspace/images/partners/ecowas.svg' },
-    { short: 'IGAD', name: 'Intergovernmental Authority on Development', link: '/handle/aksp/41', query: null, logo: 'assets/dspace/images/partners/igad.svg' },
-    { short: 'UNESCO', name: 'UN Educational, Scientific and Cultural Organization', link: '/handle/aksp/2761', query: null, logo: 'assets/dspace/images/partners/unesco.svg' },
-    { short: 'FAO', name: 'Food and Agriculture Organization of the UN', link: '/handle/aksp/2760', query: null, logo: 'assets/dspace/images/partners/fao.svg' },
     { short: 'AfCFTA', name: 'African Continental Free Trade Area Secretariat', link: '/handle/aksp/2596', query: null, logo: 'assets/dspace/images/partners/afcfta.svg' },
     { short: 'AfDB', name: 'African Development Bank Group', link: '/handle/aksp/46', query: null, logo: 'assets/dspace/images/partners/afdb.svg' },
+    { short: 'APRM', name: 'African Peer Review Mechanism', link: '/handle/aksp/30', query: null, logo: '' },
+    { short: 'ECOWAS', name: 'Economic Community of West African States', link: '/handle/aksp/40', query: null, logo: 'assets/dspace/images/partners/ecowas.svg' },
+    { short: 'FAO', name: 'Food and Agriculture Organization of the UN', link: '/handle/aksp/2760', query: null, logo: 'assets/dspace/images/partners/fao.svg' },
+    { short: 'ISS', name: 'Institute for Security Studies', link: '/handle/aksp/2762', query: null, logo: 'assets/dspace/images/partners/iss.svg' },
+    { short: 'IGAD', name: 'Intergovernmental Authority on Development', link: '/handle/aksp/41', query: null, logo: 'assets/dspace/images/partners/igad.svg' },
+    { short: 'NAI', name: 'Nordic Africa Institute', link: '/handle/aksp/48', query: null, logo: 'assets/dspace/images/partners/nai.svg' },
     { short: 'PAP', name: 'Pan-African Parliament', link: '/handle/aksp/2734', query: null, logo: 'assets/dspace/images/partners/pap.svg' },
     { short: 'SAIIA', name: 'South African Institute of International Affairs', link: '/handle/aksp/49', query: null, logo: 'assets/dspace/images/partners/saiia.png' },
-    { short: 'APRM', name: 'African Peer Review Mechanism', link: '/handle/aksp/30', query: null, logo: '' },
+    { short: 'UNESCO', name: 'UN Educational, Scientific and Cultural Organization', link: '/handle/aksp/2761', query: null, logo: 'assets/dspace/images/partners/unesco.svg' },
+    { short: 'UNISA', name: 'University of South Africa', link: '/handle/aksp/54', query: null, logo: 'assets/dspace/images/partners/unisa.jpg' },
+    { short: 'World Bank', name: 'The World Bank Group', link: '/handle/aksp/45', query: null, logo: 'assets/dspace/images/partners/worldbank.svg' },
   ];
 }
