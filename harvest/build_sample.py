@@ -29,7 +29,7 @@ def add(src, id, title, authors, date, typ, orig, lang, pub, keys, abstract, lin
 def worldbank():
     for f in sorted(glob.glob(RAW + 'wb-*.json')):
         for k, d in json.load(open(f, encoding='utf8'))['documents'].items():
-            if k == 'facets' or d.get('seccl') != 'Public': continue
+            if k == 'facets' or d.get('seccl') != 'Public' or not (d.get('display_title') or d.get('docna')): continue
             a = d.get('abstracts'); a = a.get('cdata!', '') if isinstance(a, dict) else a or ''
             ty = d.get('docty', '')
             add('World Bank', 'WDS ' + d['id'], d.get('display_title') or d['docna']['0']['docna'], [x['author'] for x in (d.get('authors') or {}).values()], d.get('docdt', '')[:10],
