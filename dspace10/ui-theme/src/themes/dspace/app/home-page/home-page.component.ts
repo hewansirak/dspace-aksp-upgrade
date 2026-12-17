@@ -11,8 +11,8 @@ import { ThemesComponent } from './themes/themes.component';
   selector: 'ds-themed-home-page',
   template: `
     <ds-home-news></ds-home-news>
-    <ds-aksp-themes></ds-aksp-themes>
     <ds-aksp-stats></ds-aksp-stats>
+    <ds-aksp-themes></ds-aksp-themes>
     <ds-aksp-partners></ds-aksp-partners>
     <ds-suggestions-popup></ds-suggestions-popup>
   `,
