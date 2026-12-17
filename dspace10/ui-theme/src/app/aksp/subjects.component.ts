@@ -39,10 +39,10 @@ const LOOK: Record<string, [string, string]> = {
               @for (s of shown(g); track s) {
                 <li>
                   @if (!counts || counts[s]) {
-                    <a routerLink="/search" [queryParams]="{ 'f.subject': s + ',equals' }">{{ s }}</a>
+                    <a routerLink="/search" [queryParams]="{ 'f.subject': s + ',equals' }">{{ ('aksp.subject.' + s) | translate: {default: s} }}</a>
                     @if (counts) { <span class="sg-count">{{ counts[s] }}</span> }
                   } @else {
-                    <span class="sg-empty">{{ s }}</span>
+                    <span class="sg-empty">{{ ('aksp.subject.' + s) | translate: {default: s} }}</span>
                   }
                 </li>
               }

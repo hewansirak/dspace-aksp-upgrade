@@ -117,13 +117,19 @@ edit('src/app/shared/lang-switch/lang-switch.component.html', [
   if (t.split(a).length !== 3) throw new Error(`${f}: expected 2 of: ${a}`);
   fs.writeFileSync(f, t.split(a).join(`${a}\n      this.document.documentElement.dir = lang.startsWith('ar') ? 'rtl' : 'ltr';`));
 }
+// Record page: subjects show in the reader's language (the record stores the English name; see texts-subjects.js)
+edit('src/app/item-page/field-components/metadata-values/metadata-values.component.html', [
+  ['[queryParams]="getSearchQueryParams(value)">\n    {{ value }}', '[queryParams]="getSearchQueryParams(value)">\n    {{ (\'aksp.subject.\' + value) | translate: {default: value} }}'],
+]);
+
 // Texts: AKSP's own words in each language offered (see texts.js and config.yml)
 const languages = require('./texts.js');
 const dspaceGaps = require('./texts-dspace.js'); // DSpace's own texts it left in English
 const pages = require('./texts-pages.js');    // About, Contributors and FAQ pages
+const subjects = require('./texts-subjects.js'); // subject names in each language
 const files = { en: 'en', fr: 'fr', pt: 'pt-PT', es: 'es', ar: 'ar' };
 for (const [lang, ours] of Object.entries(languages)) {
-  const texts = { ...(dspaceGaps[lang] || {}), ...ours, ...(pages[lang] || {}) };
+  const texts = { ...(dspaceGaps[lang] || {}), ...ours, ...(pages[lang] || {}), ...(subjects[lang] || {}) };
   const f = `src/assets/i18n/${files[lang]}.json5`;
   let t = fs.readFileSync(f, 'utf8');
   for (const [k, v] of Object.entries(texts)) {
