@@ -1,7 +1,7 @@
 .au-footer {
-  background-color: #c0a265;  // AKSP gold
+  background-color: #c9c09b;  // light khaki (reviewer comment, 2026-12-17)
   color: #000;
-  border-top: 4px solid var(--au-gold-dark);
+  border-top: 4px solid #a89c6c;
   padding: 2.5rem 1.5rem 1.5rem;
   font-size: .875rem;
 
@@ -24,7 +24,7 @@
   padding-bottom: 1.25rem;
   border-bottom: 1px solid rgba(0, 0, 0, .2);
 
-  img { height: 60px; width: auto; background: #fff; padding: .4rem .75rem; border-radius: 6px; }
+  img { height: 64px; width: auto; }  // transparent logo, blends with the footer
   p { max-width: 16rem; font-size: 1.125rem; font-weight: 700; line-height: 1.3; }
 }
 
